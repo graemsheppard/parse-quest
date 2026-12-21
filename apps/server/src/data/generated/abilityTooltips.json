@@ -1,0 +1,82 @@
+{
+ "rend": {
+  "name": "Rend",
+  "icon": "ability_gouge",
+  "tooltip": "Requires Melee Weapon Requires Battle Stance, Defensive Stance Wounds the target causing them to bleed for 529 damage plus an additional [0.25 * 6 * ((Mainhand weapon max base damage + Mainhand weapon min base damage) / 2 + Attack power / 14 * Mainhand weapon base speed)] (based on weapon damage) over 15 sec."
+ },
+ "mortal_strike": {
+  "name": "Mortal Strike",
+  "icon": "ability_warrior_savageblow",
+  "tooltip": "Requires Melee Weapon A vicious strike that deals 150% weapon damage plus 94 and wounds the target, reducing the effectiveness of any healing received for 10 sec."
+ },
+ "colossus_smash": {
+  "name": "Colossus Smash",
+  "icon": "ability_warrior_colossussmash",
+  "tooltip": "Requires Melee Weapon Requires Battle Stance, Berserker Stance Smashes a target for 150% weapon damage plus 120 and weakens their defenses, allowing your attacks to entirely bypass 100% of their armor for 6 sec. Bypasses less armor on players. [ Glyph of Colossus Smash : Your Colossus Smash also applies the Sunder Armor effect to your target ]"
+ },
+ "overpower": {
+  "name": "Overpower",
+  "icon": "ability_meleedamage",
+  "tooltip": "Requires Melee Weapon Requires Battle Stance Instantly overpower the enemy, causing 126% weapon damage. Only useable after the target dodges. The Overpower cannot be blocked, dodged or parried."
+ },
+ "slam": {
+  "name": "Slam",
+  "icon": "ability_warrior_decisivestrike",
+  "tooltip": "Requires Melee Weapon Slams the opponent, causing 145% weapon damage plus 431 ."
+ },
+ "heroic_strike": {
+  "name": "Heroic Strike",
+  "icon": "ability_rogue_ambush",
+  "tooltip": "Requires Melee Weapon An attack that instantly deals (8 + Attack power * 60 / 100) physical damage. A good attack for moments of excess rage."
+ },
+ "execute": {
+  "name": "Execute",
+  "icon": "inv_sword_48",
+  "tooltip": "Requires Melee Weapon Requires Battle Stance, Berserker Stance Attempt to finish off a wounded foe, causing (10 + Attack power * 0.437 * 100 / 100) physical damage and consumes up to 20 additional Rage to deal up to (Attack power * 0.874 * 100 / 100 - 1) additional damage. Only usable on enemies that have less than 20% health."
+ },
+ "deadly_calm": {
+  "name": "Deadly Calm",
+  "icon": "achievement_boss_kingymiron",
+  "tooltip": "For the next 10 sec, none of your abilities cost rage, but you continue to generate rage. Cannot be used during Inner Rage."
+ },
+ "recklessness": {
+  "name": "Recklessness",
+  "icon": "ability_criticalstrike",
+  "tooltip": "Grants your special attacks an additional 50% chance to critically hit, but increases all damage taken by 20%. Lasts 12 sec."
+ },
+ "inner_rage": {
+  "name": "Inner Rage",
+  "icon": "warrior_talent_icon_innerrage",
+  "tooltip": "Reduces the cooldown of Heroic Strike and Cleave by 50% for 15 sec."
+ },
+ "battle_stance": {
+  "name": "Battle Stance",
+  "icon": "ability_warrior_offensivestance",
+  "tooltip": "A balanced combat stance. Increases damage done by 5%. Decreases damage taken by 5%."
+ },
+ "berserker_stance": {
+  "name": "Berserker Stance",
+  "icon": "ability_racial_avatar",
+  "tooltip": "An aggressive combat stance. Increases damage done by 10%."
+ },
+ "battle_shout": {
+  "name": "Battle Shout",
+  "icon": "ability_warrior_battleshout",
+  "tooltip": "Increases Strength and Agility of all raid and party members within 30 yards by 549 , and generates 20 Rage. Lasts 2 min."
+ },
+ "blood_fury": {
+  "name": "Blood Fury",
+  "icon": "racial_orc_berserkerstrength",
+  "tooltip": "Increases your melee attack power by 1170 and your spell power by 5 . Lasts 15 sec."
+ },
+ "berserking": {
+  "name": "Berserking",
+  "icon": "racial_troll_berserk",
+  "tooltip": "Increases your attack and casting speed by 20% for 10 sec."
+ },
+ "potion": {
+  "name": "Golemblood Potion",
+  "icon": "inv_potiond_1",
+  "tooltip": "Requires Level 80 Use: Increases your Strength by 1200 for 25 sec. (1 Min Cooldown) Max Stack: 20 Sell Price: 25"
+ }
+}

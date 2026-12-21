@@ -1,0 +1,573 @@
+[
+ {
+  "id": "mortal_strike",
+  "name": "Mortal Strike",
+  "icon": "ability_warrior_savageblow",
+  "section": "arms",
+  "cost": "20 Rage",
+  "range": "Melee Range",
+  "cast": "Instant",
+  "cooldown": "4.5 sec",
+  "description": "A vicious strike that deals 150% weapon damage plus 94 and wounds the target, reducing the effectiveness of any healing received for 10 sec."
+ },
+ {
+  "id": "colossus_smash",
+  "name": "Colossus Smash",
+  "icon": "ability_warrior_colossussmash",
+  "section": "arms",
+  "cost": "20 Rage",
+  "range": "Melee Range",
+  "cast": "Instant",
+  "cooldown": "20 sec",
+  "requires": "Requires Battle Stance, Berserker Stance",
+  "description": "Smashes a target for 150% weapon damage plus 120 and weakens their defenses, allowing your attacks to entirely bypass 100% of their armor for 6 sec. Bypasses less armor on players."
+ },
+ {
+  "id": "overpower",
+  "name": "Overpower",
+  "icon": "ability_meleedamage",
+  "section": "arms",
+  "cost": "5 Rage",
+  "range": "Melee Range",
+  "cast": "Instant",
+  "requires": "Requires Battle Stance",
+  "description": "Instantly overpower the enemy, causing 126% weapon damage. Only useable after the target dodges. The Overpower cannot be blocked, dodged or parried."
+ },
+ {
+  "id": "slam",
+  "name": "Slam",
+  "icon": "ability_warrior_decisivestrike",
+  "section": "arms",
+  "cost": "15 Rage",
+  "range": "Melee Range",
+  "cast": "Instant",
+  "description": "Slams the opponent, causing 145% weapon damage plus 431."
+ },
+ {
+  "id": "execute",
+  "name": "Execute",
+  "icon": "inv_sword_48",
+  "section": "arms",
+  "cost": "10 Rage",
+  "range": "Melee Range",
+  "cast": "Instant",
+  "requires": "Requires Battle Stance, Berserker Stance",
+  "description": "Attempt to finish off a wounded foe, causing (10 + Attack power * 0.437 * 100 / 100) physical damage and consumes up to 20 additional Rage to deal up to (Attack power * 0.874 * 100 / 100 - 1) additional damage. Only usable on enemies that have less than 20% health."
+ },
+ {
+  "id": "rend",
+  "name": "Rend",
+  "icon": "ability_gouge",
+  "section": "arms",
+  "cost": "10 Rage",
+  "range": "Melee Range",
+  "cast": "Instant",
+  "requires": "Requires Battle Stance, Defensive Stance",
+  "description": "Wounds the target causing them to bleed for 529 damage plus an additional (based on weapon damage) over 15 sec."
+ },
+ {
+  "id": "heroic_strike",
+  "name": "Heroic Strike",
+  "icon": "ability_rogue_ambush",
+  "section": "arms",
+  "cost": "30 Rage",
+  "range": "Melee Range",
+  "cast": "Instant",
+  "cooldown": "3 sec",
+  "description": "An attack that instantly deals (8 + Attack power * 60 / 100) physical damage. A good attack for moments of excess rage."
+ },
+ {
+  "id": "deadly_calm",
+  "name": "Deadly Calm",
+  "icon": "achievement_boss_kingymiron",
+  "section": "arms",
+  "cast": "Instant",
+  "cooldown": "2 min",
+  "description": "For the next 10 sec, none of your abilities cost rage, but you continue to generate rage. Cannot be used during Inner Rage."
+ },
+ {
+  "id": "bladestorm",
+  "name": "Bladestorm",
+  "icon": "ability_warrior_bladestorm",
+  "section": "arms",
+  "cost": "25 Rage",
+  "cast": "Instant",
+  "cooldown": "1.5 min",
+  "description": "You become a whirling storm of destructive force, instantly striking all nearby targets for 150% weapon damage and continuing to perform a whirlwind attack every 1 sec for 6 sec. While under the effects of Bladestorm, you do not feel pity or remorse or fear and you cannot be stopped unless killed or disarmed, but you cannot perform any other abilities."
+ },
+ {
+  "id": "sweeping_strikes",
+  "name": "Sweeping Strikes",
+  "icon": "ability_rogue_slicedice",
+  "section": "arms",
+  "cost": "30 Rage",
+  "cast": "Instant",
+  "cooldown": "1 min",
+  "requires": "Requires Battle Stance, Berserker Stance",
+  "description": "Your melee attacks strike an additional nearby opponent. Lasts 10 sec."
+ },
+ {
+  "id": "throwdown",
+  "name": "Throwdown",
+  "icon": "inv_mace_62",
+  "section": "arms",
+  "cost": "15 Rage",
+  "range": "Melee Range",
+  "cast": "Instant",
+  "cooldown": "45 sec",
+  "requires": "Requires Battle Stance",
+  "description": "Knocks the target to the ground and stuns it for 5 sec."
+ },
+ {
+  "id": "cleave",
+  "name": "Cleave",
+  "icon": "ability_warrior_cleave",
+  "section": "general",
+  "cost": "30 Rage",
+  "range": "Melee Range",
+  "cast": "Instant",
+  "cooldown": "3 sec",
+  "description": "A sweeping attack that strikes the target and an additional nearby enemy, dealing (6 + Attack power * 0.45) physical damage."
+ },
+ {
+  "id": "thunder_clap",
+  "name": "Thunder Clap",
+  "icon": "spell_nature_thunderclap",
+  "section": "general",
+  "cost": "20 Rage",
+  "cast": "Instant",
+  "cooldown": "6 sec",
+  "requires": "Requires Battle Stance, Defensive Stance",
+  "description": "Blasts enemies within 8 yards for 303 damage, and increases the time between their attacks by 20 % for 30 sec. Damage increased by attack power."
+ },
+ {
+  "id": "hamstring",
+  "name": "Hamstring",
+  "icon": "ability_shockwave",
+  "section": "general",
+  "cost": "10 Rage",
+  "range": "Melee Range",
+  "cast": "Instant",
+  "requires": "Requires Battle Stance, Berserker Stance",
+  "description": "Maims the enemy, reducing movement speed by 50% for 15 sec."
+ },
+ {
+  "id": "pummel",
+  "name": "Pummel",
+  "icon": "inv_gauntlets_04",
+  "section": "general",
+  "cost": "10 Rage",
+  "range": "Melee Range",
+  "cast": "Instant",
+  "cooldown": "10 sec",
+  "description": "Pummel the target, interrupting spellcasting and preventing any spell in that school from being cast for 4 sec."
+ },
+ {
+  "id": "charge",
+  "name": "Charge",
+  "icon": "ability_warrior_charge",
+  "section": "general",
+  "range": "8 - 25 yd range",
+  "cast": "Instant",
+  "cooldown": "15 sec",
+  "requires": "Requires Battle Stance",
+  "description": "Charge an enemy, generate 15 Rage, and stun it for 1.50 sec. Cannot be used in combat."
+ },
+ {
+  "id": "intercept",
+  "name": "Intercept",
+  "icon": "ability_rogue_sprint",
+  "section": "general",
+  "cost": "10 Rage",
+  "range": "8 - 25 yd range",
+  "cast": "Instant",
+  "cooldown": "30 sec",
+  "requires": "Requires Berserker Stance",
+  "description": "Charge an enemy, causing (Attack power * 0.12) damage (based on attack power) and stunning it for 1.50 sec."
+ },
+ {
+  "id": "heroic_leap",
+  "name": "Heroic Leap",
+  "icon": "ability_heroicleap",
+  "section": "general",
+  "range": "8 - 40 yd range",
+  "cast": "Instant",
+  "cooldown": "1 min",
+  "description": "Leap through the air towards a targeted location, slamming down with destructive force to deal (1 + 0.5 * Attack power) damage on all enemies within 8 yards."
+ },
+ {
+  "id": "heroic_throw",
+  "name": "Heroic Throw",
+  "icon": "inv_axe_66",
+  "section": "general",
+  "range": "30 yd range",
+  "cast": "Instant",
+  "cooldown": "1 min",
+  "description": "Throws your weapon at the enemy causing 12 damage (based on attack power). This ability causes high threat."
+ },
+ {
+  "id": "shattering_throw",
+  "name": "Shattering Throw",
+  "icon": "ability_warrior_shatteringthrow",
+  "section": "general",
+  "cost": "25 Rage",
+  "range": "30 yd range",
+  "cast": "1.5 sec",
+  "cooldown": "5 min",
+  "requires": "Requires Battle Stance",
+  "description": "Throws your weapon at the enemy causing 12 damage (based on attack power), reducing the armor on the target by 20% for 10 sec or removing any invulnerabilities."
+ },
+ {
+  "id": "victory_rush",
+  "name": "Victory Rush",
+  "icon": "ability_warrior_devastate",
+  "section": "general",
+  "cast": "Instant",
+  "description": "Instantly attack the target causing (Attack power * 56 / 100) damage and healing you for % of your maximum health. Can only be used within 20 sec after you kill an enemy that yields experience or honor."
+ },
+ {
+  "id": "sunder_armor",
+  "name": "Sunder Armor",
+  "icon": "ability_warrior_sunder",
+  "section": "general",
+  "cost": "15 Rage",
+  "range": "Melee Range",
+  "cast": "Instant",
+  "description": "Strikes at the defenses of your target, reducing their armor by 4%. Sunder Armor causes a large amount of threat, increased by attack power. Can be applied up to 3 times. Lasts 30 sec."
+ },
+ {
+  "id": "taunt",
+  "name": "Taunt",
+  "icon": "spell_nature_reincarnation",
+  "section": "general",
+  "range": "30 yd range",
+  "cast": "Instant",
+  "cooldown": "8 sec",
+  "requires": "Requires Defensive Stance",
+  "description": "Taunts the target to attack you, but has no effect if the target is already attacking you."
+ },
+ {
+  "id": "disarm",
+  "name": "Disarm",
+  "icon": "ability_warrior_disarm",
+  "section": "general",
+  "cost": "15 Rage",
+  "range": "Melee Range",
+  "cast": "Instant",
+  "cooldown": "1 min",
+  "requires": "Requires Defensive Stance",
+  "description": "Disarm the enemy's main hand and ranged weapons for 10 sec."
+ },
+ {
+  "id": "battle_shout",
+  "name": "Battle Shout",
+  "icon": "ability_warrior_battleshout",
+  "section": "general",
+  "cast": "Instant",
+  "cooldown": "1 min",
+  "description": "Increases Strength and Agility of all raid and party members within 30 yards by 549, and generates 20 Rage. Lasts 2 min."
+ },
+ {
+  "id": "commanding_shout",
+  "name": "Commanding Shout",
+  "icon": "ability_warrior_rallyingcry",
+  "section": "general",
+  "cast": "Instant",
+  "cooldown": "1 min",
+  "description": "Generates 20 Rage and increases the Stamina of all party and raid members within 30 yards by 585. Lasts 2 min."
+ },
+ {
+  "id": "demoralizing_shout",
+  "name": "Demoralizing Shout",
+  "icon": "ability_warrior_warcry",
+  "section": "general",
+  "cost": "10 Rage",
+  "cast": "Instant",
+  "description": "Reduces the physical damage caused by all enemies within 10 yards by 10% for 30 sec."
+ },
+ {
+  "id": "intimidating_shout",
+  "name": "Intimidating Shout",
+  "icon": "ability_golemthunderclap",
+  "section": "general",
+  "cost": "25 Rage",
+  "range": "8 yd range",
+  "cast": "Instant",
+  "cooldown": "2 min",
+  "description": "Causes the targeted enemy to cower in fear. Lasts 8 sec."
+ },
+ {
+  "id": "challenging_shout",
+  "name": "Challenging Shout",
+  "icon": "ability_bullrush",
+  "section": "general",
+  "cost": "5 Rage",
+  "cast": "Instant",
+  "cooldown": "3 min",
+  "description": "Forces all enemies within 10 yards to focus attacks on you for 6 sec."
+ },
+ {
+  "id": "rallying_cry",
+  "name": "Rallying Cry",
+  "icon": "ability_toughness",
+  "section": "general",
+  "cast": "Instant",
+  "cooldown": "3 min",
+  "description": "Temporarily grants you and all party or raid members within 30 yards 20% of maximum health for 10 sec. After the effect expires, the health is lost."
+ },
+ {
+  "id": "berserker_rage",
+  "name": "Berserker Rage",
+  "icon": "spell_nature_ancestralguardian",
+  "section": "general",
+  "cast": "Instant",
+  "cooldown": "30 sec",
+  "description": "Enter a berserker rage, removing and granting immunity to Fear, Sap and Incapacitate effects, and causing extra Rage generation when taking damage. Lasts 10 sec."
+ },
+ {
+  "id": "recklessness",
+  "name": "Recklessness",
+  "icon": "ability_criticalstrike",
+  "section": "general",
+  "cast": "Instant",
+  "cooldown": "5 min",
+  "description": "Grants your special attacks an additional 50% chance to critically hit, but increases all damage taken by 20%. Lasts 12 sec."
+ },
+ {
+  "id": "inner_rage",
+  "name": "Inner Rage",
+  "icon": "warrior_talent_icon_innerrage",
+  "section": "general",
+  "cast": "Instant",
+  "cooldown": "30 sec",
+  "description": "Reduces the cooldown of Heroic Strike and Cleave by 50% for 15 sec."
+ },
+ {
+  "id": "retaliation",
+  "name": "Retaliation",
+  "icon": "ability_warrior_challange",
+  "section": "general",
+  "cast": "Instant",
+  "cooldown": "5 min",
+  "description": "Instantly counterattack any enemy that strikes you in melee for 12 sec. Melee attacks made from behind cannot be counterattacked. A maximum of 20 attacks will cause retaliation."
+ },
+ {
+  "id": "shield_wall",
+  "name": "Shield Wall",
+  "icon": "ability_warrior_shieldwall",
+  "section": "general",
+  "cast": "Instant",
+  "cooldown": "5 min",
+  "description": "Reduces all damage taken by 40% for 12 sec."
+ },
+ {
+  "id": "shield_block",
+  "name": "Shield Block",
+  "icon": "ability_defend",
+  "section": "general",
+  "cost": "10 Rage",
+  "cast": "Instant",
+  "cooldown": "1 min",
+  "requires": "Requires Defensive Stance",
+  "description": "Increases your chance to block by 25% for 10 sec. In addition, if your total chance to block or avoid an attack exceeds 100%, your chance to critically block is increased by the excess."
+ },
+ {
+  "id": "spell_reflection",
+  "name": "Spell Reflection",
+  "icon": "ability_warrior_shieldreflection",
+  "section": "general",
+  "cost": "15 Rage",
+  "cast": "Instant",
+  "cooldown": "25 sec",
+  "requires": "Requires Battle Stance, Defensive Stance",
+  "description": "Raise your shield, reflecting the next spell cast on you. Lasts 5 sec."
+ },
+ {
+  "id": "intervene",
+  "name": "Intervene",
+  "icon": "ability_warrior_victoryrush",
+  "section": "general",
+  "cost": "10 Rage",
+  "range": "25 yd range",
+  "cast": "Instant",
+  "cooldown": "30 sec",
+  "requires": "Requires Defensive Stance",
+  "description": "Run at high speed towards a party or raid member, intercepting the next made against them as well as reducing their total threat by 10%."
+ },
+ {
+  "id": "enraged_regeneration",
+  "name": "Enraged Regeneration",
+  "icon": "ability_warrior_focusedrage",
+  "section": "general",
+  "cost": "15 Rage",
+  "cast": "Instant",
+  "cooldown": "3 min",
+  "description": "You regenerate 30% of your total health over 10 sec. Usable while stunned, frozen, incapacitated, feared or asleep."
+ },
+ {
+  "id": "battle_stance",
+  "name": "Battle Stance",
+  "icon": "ability_warrior_offensivestance",
+  "section": "general",
+  "cast": "Instant",
+  "cooldown": "1 sec",
+  "description": "A balanced combat stance. Increases damage done by 5%. Decreases damage taken by 5%."
+ },
+ {
+  "id": "defensive_stance",
+  "name": "Defensive Stance",
+  "icon": "ability_warrior_defensivestance",
+  "section": "general",
+  "cast": "Instant",
+  "cooldown": "1 sec",
+  "description": "A defensive combat stance. Decreases damage taken by 10%. Significantly increases threat generation."
+ },
+ {
+  "id": "berserker_stance",
+  "name": "Berserker Stance",
+  "icon": "ability_racial_avatar",
+  "section": "general",
+  "cast": "Instant",
+  "cooldown": "1 sec",
+  "description": "An aggressive combat stance. Increases damage done by 10%."
+ },
+ {
+  "id": "every_man_for_himself",
+  "name": "Will to Survive",
+  "icon": "spell_shadow_charm",
+  "section": "racial",
+  "race": "human",
+  "cast": "Instant",
+  "cooldown": "2 min",
+  "description": "Removes all movement impairing effects and all effects which cause loss of control of your character. This effect shares a cooldown with other similar effects."
+ },
+ {
+  "id": "stoneform",
+  "name": "Stoneform",
+  "icon": "spell_shadow_unholystrength",
+  "section": "racial",
+  "race": "dwarf",
+  "cast": "Instant",
+  "cooldown": "2 min",
+  "description": "Removes all poison, disease and bleed effects and reduces all damage taken by 10% for 8 sec."
+ },
+ {
+  "id": "escape_artist",
+  "name": "Escape Artist",
+  "icon": "ability_rogue_trip",
+  "section": "racial",
+  "race": "gnome",
+  "cast": "Instant",
+  "cooldown": "1.5 min",
+  "description": "Escape the effects of any immobilization or movement speed reduction effect."
+ },
+ {
+  "id": "shadowmeld",
+  "name": "Shadowmeld",
+  "icon": "ability_ambush",
+  "section": "racial",
+  "race": "night_elf",
+  "cast": "Instant",
+  "cooldown": "2 min",
+  "description": "Activate to slip into the shadows, reducing the chance for enemies to detect your presence. Lasts until cancelled or upon moving. Any threat is restored versus enemies still in combat upon cancellation of this effect."
+ },
+ {
+  "id": "gift_of_the_naaru",
+  "name": "Gift of the Naaru",
+  "icon": "spell_holy_holyprotection",
+  "section": "racial",
+  "race": "draenei",
+  "range": "40 yd range",
+  "cast": "Instant",
+  "cooldown": "3 min",
+  "description": "Heals the target for 20% of their total health over 15 sec."
+ },
+ {
+  "id": "darkflight",
+  "name": "Darkflight",
+  "icon": "ability_racial_darkflight",
+  "section": "racial",
+  "race": "worgen",
+  "cast": "Instant",
+  "cooldown": "2 min",
+  "description": "Activates your true form, increasing current movement speed by an additional 40% for 10 sec."
+ },
+ {
+  "id": "blood_fury",
+  "name": "Blood Fury",
+  "icon": "racial_orc_berserkerstrength",
+  "section": "racial",
+  "race": "orc",
+  "cast": "Instant",
+  "cooldown": "2 min",
+  "description": "Increases your melee attack power by 1170 and your spell power by 5. Lasts 15 sec."
+ },
+ {
+  "id": "will_of_the_forsaken",
+  "name": "Will of the Forsaken",
+  "icon": "spell_shadow_raisedead",
+  "section": "racial",
+  "race": "undead",
+  "cast": "Instant",
+  "cooldown": "2 min",
+  "description": "Removes any Charm, Fear and Sleep effect. This effect shares a 30 sec cooldown with other similar effects."
+ },
+ {
+  "id": "war_stomp",
+  "name": "War Stomp",
+  "icon": "ability_warstomp",
+  "section": "racial",
+  "race": "tauren",
+  "cast": "0.5 sec",
+  "cooldown": "2 min",
+  "description": "Stuns up to 5 enemies within 8 yds for 2 sec."
+ },
+ {
+  "id": "berserking",
+  "name": "Berserking",
+  "icon": "racial_troll_berserk",
+  "section": "racial",
+  "race": "troll",
+  "cast": "Instant",
+  "cooldown": "3 min",
+  "description": "Increases your attack and casting speed by 20% for 10 sec."
+ },
+ {
+  "id": "arcane_torrent",
+  "name": "Arcane Torrent",
+  "icon": "spell_shadow_teleport",
+  "section": "racial",
+  "race": "blood_elf",
+  "cast": "Instant",
+  "cooldown": "2 min",
+  "description": "Silence all enemies within 8 yards for 2 sec and increases your Rage by 15. Non-player victim spellcasting is also interrupted for 3 sec."
+ },
+ {
+  "id": "rocket_barrage",
+  "name": "Rocket Barrage",
+  "icon": "inv_gizmo_rocketlauncher",
+  "section": "racial",
+  "race": "goblin",
+  "cast": "Instant",
+  "cooldown": "2 min",
+  "description": "Launches your belt rockets at an enemy, dealing (1 + 85 * 2) fire damage."
+ },
+ {
+  "id": "synapse_springs",
+  "name": "Synapse Springs",
+  "icon": "spell_shaman_elementaloath",
+  "section": "items",
+  "cast": "Instant",
+  "cooldown": "1 min",
+  "description": "Requires the Synapse Springs glove tinker (Engineering). Increases your highest primary stat by 480 for 10 sec."
+ },
+ {
+  "id": "potion",
+  "name": "Golemblood Potion",
+  "icon": "inv_potiond_1",
+  "section": "items",
+  "cast": "Instant",
+  "cooldown": "1 min",
+  "description": "Increases your Strength by 1200 for 25 sec."
+ }
+]

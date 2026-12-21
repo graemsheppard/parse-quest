@@ -1,0 +1,497 @@
+[
+ {
+  "id": "fireball",
+  "name": "Fireball",
+  "icon": "spell_fire_flamebolt",
+  "section": "fire",
+  "cost": "9% of base mana",
+  "range": "40 yd range",
+  "cast": "Instant",
+  "description": "Hurls a fiery ball that causes 1007 Fire damage."
+ },
+ {
+  "id": "pyroblast",
+  "name": "Pyroblast",
+  "icon": "spell_fire_fireball02",
+  "section": "fire",
+  "cost": "17% of base mana",
+  "range": "40 yd range",
+  "cast": "Instant",
+  "description": "Hurls an immense fiery boulder that causes 1259 Fire damage and an additional 56 Fire damage over 12 sec."
+ },
+ {
+  "id": "scorch",
+  "name": "Scorch",
+  "icon": "spell_fire_soulburn",
+  "section": "fire",
+  "cost": "8% of base mana",
+  "range": "40 yd range",
+  "cast": "Instant",
+  "description": "Scorch the enemy for 732 Fire damage."
+ },
+ {
+  "id": "fire_blast",
+  "name": "Fire Blast",
+  "icon": "spell_fire_fireball",
+  "section": "fire",
+  "cost": "21% of base mana",
+  "range": "30 yd range",
+  "cast": "Instant",
+  "cooldown": "8 sec",
+  "description": "Blasts the enemy for 1043 Fire damage."
+ },
+ {
+  "id": "living_bomb",
+  "name": "Living Bomb",
+  "icon": "ability_mage_livingbomb",
+  "section": "fire",
+  "cost": "17% of base mana",
+  "range": "40 yd range",
+  "cast": "Instant",
+  "description": "The target becomes a Living Bomb, taking 839 Fire damage over 12 sec. After 12 sec, the target explodes dealing 420 Fire damage to up to 3 enemies within 10 yards. Limit 3 targets."
+ },
+ {
+  "id": "combustion",
+  "name": "Combustion",
+  "icon": "spell_fire_sealoffire",
+  "section": "fire",
+  "cast": "Instant",
+  "cooldown": "2 min",
+  "description": "Combines your damaging periodic Fire effects on an enemy target but does not consume them, instantly dealing 23 Fire damage and creating a new periodic effect that lasts 10 sec and deals damage per time equal to the sum of the combined effects."
+ },
+ {
+  "id": "flame_orb",
+  "name": "Flame Orb",
+  "icon": "spell_mage_flameorb",
+  "section": "fire",
+  "cost": "6% of base mana",
+  "range": "40 yd range",
+  "cast": "Instant",
+  "cooldown": "1 min",
+  "description": "Launches a Flame Orb forward from the Mage's position, dealing 261 Fire damage every second to the closest enemy target for 15 secs."
+ },
+ {
+  "id": "dragons_breath",
+  "name": "Dragon's Breath",
+  "icon": "inv_misc_head_dragon_01",
+  "section": "fire",
+  "cost": "7% of base mana",
+  "cast": "Instant",
+  "cooldown": "20 sec",
+  "description": "Targets in a cone in front of the caster take 1292 Fire damage and are disoriented for 5 sec. Any direct damaging attack will revive targets."
+ },
+ {
+  "id": "blast_wave",
+  "name": "Blast Wave",
+  "icon": "spell_holy_excorcism_02",
+  "section": "fire",
+  "cost": "7% of base mana",
+  "range": "40 yd range",
+  "cast": "Instant",
+  "cooldown": "15 sec",
+  "description": "A wave of flame radiates outward from the target location, damaging all enemies caught within the blast for 928 Fire damage and are slowed by 70 % for 3 sec."
+ },
+ {
+  "id": "flamestrike",
+  "name": "Flamestrike",
+  "icon": "spell_fire_selfdestruct",
+  "section": "fire",
+  "cost": "30% of base mana",
+  "range": "40 yd range",
+  "cast": "Instant",
+  "description": "Calls down a pillar of fire, burning all enemies within the area for 621 Fire damage and an additional 48 Fire damage over 8 sec."
+ },
+ {
+  "id": "frostfire_bolt",
+  "name": "Frostfire Bolt",
+  "icon": "ability_mage_frostfirebolt",
+  "section": "fire",
+  "cost": "9% of base mana",
+  "range": "40 yd range",
+  "cast": "Instant",
+  "description": "Launches a bolt of frostfire at the enemy, causing 628 Frostfire damage and additional damage over 9 sec, stacking up to 3 times / slowing the target by 40 % for 9 sec]. This spell will be checked against the lower of the target's Frost and Fire resists."
+ },
+ {
+  "id": "mirror_image",
+  "name": "Mirror Image",
+  "icon": "spell_magic_lesserinvisibilty",
+  "section": "fire",
+  "cost": "10% of base mana",
+  "cast": "Instant",
+  "cooldown": "3 min",
+  "description": "Creates 3 copies of the caster nearby, which cast spells and attack the mage's enemies. Lasts 30 sec."
+ },
+ {
+  "id": "molten_armor",
+  "name": "Molten Armor",
+  "icon": "ability_mage_moltenarmor",
+  "section": "general",
+  "cast": "Instant",
+  "description": "Causes 190 Fire damage when hit, increases your spell critical strike chance by 3%, and reduces the chance you are critically hit by 5%. Only one type of Armor spell can be active on the Mage at any time. Lasts 30 min."
+ },
+ {
+  "id": "mage_armor",
+  "name": "Mage Armor",
+  "icon": "spell_magearmor",
+  "section": "general",
+  "cast": "Instant",
+  "description": "Increases your resistance to all magic by 45 and causes you to regenerate 3 % of your maximum mana every 5 sec. In addition, the duration of all harmful Magic effects used against you is reduced by 35 %. Only one type of Armor spell can be active on the Mage at any time. Lasts 30 min."
+ },
+ {
+  "id": "frost_armor",
+  "name": "Frost Armor",
+  "icon": "spell_frost_frostarmor02",
+  "section": "general",
+  "cast": "Instant",
+  "description": "Reduces physical damage taken by 15%. If an enemy strikes the caster, they may have their movement slowed by 30% and the time between their attacks increased by 20% for 5 sec. Only one type of Armor spell can be active on the Mage at any time. Lasts 30 min."
+ },
+ {
+  "id": "arcane_brilliance",
+  "name": "Arcane Brilliance",
+  "icon": "spell_holy_magicalsentry",
+  "section": "general",
+  "cost": "26% of base mana",
+  "range": "30 yd range",
+  "cast": "Instant",
+  "description": "Infuses all party and raid members with brilliance, increasing their maximum mana by 2126 and spell power by 6 % for 1 hour. If target is in your party or raid, all party and raid members will be affected."
+ },
+ {
+  "id": "arcane_explosion",
+  "name": "Arcane Explosion",
+  "icon": "spell_nature_wispsplode",
+  "section": "general",
+  "cost": "15% of base mana",
+  "cast": "Instant",
+  "description": "Causes an explosion of arcane magic around the caster, causing 345 Arcane damage to all targets within 10 yards."
+ },
+ {
+  "id": "arcane_missiles",
+  "name": "Arcane Missiles",
+  "icon": "spell_nature_starfall",
+  "section": "general",
+  "cast": "Instant",
+  "description": "Launches waves of Arcane Missiles at the enemy over 2.25 sec, causing 362 Arcane damage per wave. Each offensive spell you cast has a 40% chance to activate Arcane Missiles."
+ },
+ {
+  "id": "arcane_power",
+  "name": "Arcane Power",
+  "icon": "spell_nature_lightning",
+  "section": "general",
+  "cast": "Instant",
+  "cooldown": "2 min",
+  "description": "When activated, you deal 20% more spell damage and damaging spells cost 10% more mana to cast. This effect lasts 15 sec."
+ },
+ {
+  "id": "presence_of_mind",
+  "name": "Presence of Mind",
+  "icon": "spell_nature_enchantarmor",
+  "section": "general",
+  "cast": "Instant",
+  "cooldown": "2 min",
+  "description": "When activated, your next Mage spell with a casting time less than 10 sec becomes an instant cast spell."
+ },
+ {
+  "id": "frostbolt",
+  "name": "Frostbolt",
+  "icon": "spell_frost_frostbolt02",
+  "section": "general",
+  "cost": "13% of base mana",
+  "range": "35 yd range",
+  "cast": "Instant",
+  "description": "Launches a bolt of frost at the enemy, causing 17 Frost damage and slowing movement speed by 40 % for 9 sec."
+ },
+ {
+  "id": "frost_nova",
+  "name": "Frost Nova",
+  "icon": "spell_frost_frostnova",
+  "section": "general",
+  "cost": "7% of base mana",
+  "cast": "Instant",
+  "cooldown": "25 sec",
+  "description": "Blasts enemies near the caster for 398 Frost damage and freezes them in place for up to 8 sec. Damage caused may interrupt the effect."
+ },
+ {
+  "id": "cone_of_cold",
+  "name": "Cone of Cold",
+  "icon": "spell_frost_glacier",
+  "section": "general",
+  "cost": "25% of base mana",
+  "cast": "Instant",
+  "cooldown": "10 sec",
+  "description": "Targets in a cone in front of the caster take 97 Frost damage and are slowed by 60 % for 8 sec."
+ },
+ {
+  "id": "icy_veins",
+  "name": "Icy Veins",
+  "icon": "spell_frost_coldhearted",
+  "section": "general",
+  "cost": "3% of base mana",
+  "cast": "Instant",
+  "cooldown": "3 min",
+  "description": "Hastens your spellcasting, increasing spell casting speed by 20% and reduces the pushback suffered from damaging attacks while casting by 100%. Lasts 20 sec."
+ },
+ {
+  "id": "ice_barrier",
+  "name": "Ice Barrier",
+  "icon": "spell_ice_lament",
+  "section": "general",
+  "cost": "21% of base mana",
+  "cast": "Instant",
+  "cooldown": "30 sec",
+  "description": "Instantly shields you, absorbing damage. Lasts 1 min. While the shield holds, spellcasting will not be delayed by damage."
+ },
+ {
+  "id": "ice_block",
+  "name": "Ice Block",
+  "icon": "spell_frost_frost",
+  "section": "general",
+  "cast": "Instant",
+  "cooldown": "5 min",
+  "description": "You become encased in a block of ice, protecting you from all physical attacks and spells for 10 sec, but during that time you cannot attack, move or cast spells. Also causes Hypothermia, preventing you from recasting Ice Block for 30 sec."
+ },
+ {
+  "id": "cold_snap",
+  "name": "Cold Snap",
+  "icon": "spell_frost_wizardmark",
+  "section": "general",
+  "cast": "Instant",
+  "cooldown": "8 min",
+  "description": "When activated, this spell finishes the cooldown on all Frost spells you recently cast."
+ },
+ {
+  "id": "counterspell",
+  "name": "Counterspell",
+  "icon": "spell_frost_iceshock",
+  "section": "general",
+  "cost": "9% of base mana",
+  "range": "40 yd range",
+  "cast": "Instant",
+  "cooldown": "24 sec",
+  "description": "Counters the enemy's spellcast, preventing any spell from that school of magic from being cast for 7 sec."
+ },
+ {
+  "id": "blink",
+  "name": "Blink",
+  "icon": "spell_arcane_blink",
+  "section": "general",
+  "cost": "12% of base mana",
+  "cast": "Instant",
+  "cooldown": "15 sec",
+  "description": "Teleports the caster 20 yards forward, unless something is in the way. Also frees the caster from stuns and bonds."
+ },
+ {
+  "id": "invisibility",
+  "name": "Invisibility",
+  "icon": "ability_mage_invisibility",
+  "section": "general",
+  "cost": "16% of base mana",
+  "cast": "Instant",
+  "cooldown": "3 min",
+  "description": "The effect is cancelled if you perform any actions. Lasts 20 sec."
+ },
+ {
+  "id": "polymorph",
+  "name": "Polymorph",
+  "icon": "spell_nature_polymorph",
+  "section": "general",
+  "cost": "7% of base mana",
+  "range": "35 yd range",
+  "cast": "Instant",
+  "description": "Transforms the enemy into a, forcing it to wander around for up to 50 sec. While wandering, the cannot attack or cast spells but will regenerate very quickly. Any damage will transform the target back into its normal form. Only one target can be polymorphed at a time. Only works on Beasts, Humanoids and Critters."
+ },
+ {
+  "id": "evocation",
+  "name": "Evocation",
+  "icon": "spell_nature_purge",
+  "section": "general",
+  "cast": "Channeled (6 sec cast)",
+  "cooldown": "4 min",
+  "description": "Gain 15% of your mana instantly and another 45% of your total mana over 6 sec."
+ },
+ {
+  "id": "mana_shield",
+  "name": "Mana Shield",
+  "icon": "spell_shadow_detectlesserinvisibility",
+  "section": "general",
+  "cast": "Instant",
+  "cooldown": "12 sec",
+  "description": "Absorbs ( 1486 + 0.807 * Spell power) damage, draining mana instead. Drains 1 mana per damage absorbed. Lasts 1 min."
+ },
+ {
+  "id": "slow_fall",
+  "name": "Slow Fall",
+  "icon": "spell_magic_featherfall",
+  "section": "general",
+  "cost": "6% of base mana",
+  "range": "40 yd range",
+  "cast": "Instant",
+  "description": "Slows friendly party or raid target's falling speed for 30 sec."
+ },
+ {
+  "id": "spellsteal",
+  "name": "Spellsteal",
+  "icon": "spell_arcane_arcane02",
+  "section": "general",
+  "cost": "40% of base mana",
+  "range": "40 yd range",
+  "cast": "Instant",
+  "description": "Steals a beneficial magic effect from the target. This effect lasts a maximum of 2 min."
+ },
+ {
+  "id": "remove_curse",
+  "name": "Remove Curse",
+  "icon": "spell_nature_removecurse",
+  "section": "general",
+  "cost": "8% of base mana",
+  "range": "40 yd range",
+  "cast": "Instant",
+  "description": "Removes 1 Curse from a friendly target."
+ },
+ {
+  "id": "conjure_refreshment",
+  "name": "Conjure Refreshment",
+  "icon": "ability_mage_conjurefoodrank9",
+  "section": "general",
+  "cost": "40% of base mana",
+  "cast": "Instant",
+  "description": "Conjures mana food providing the mage and his allies with something to eat. Conjured items disappear if logged out for more than 15 minutes."
+ },
+ {
+  "id": "conjure_mana_gem",
+  "name": "Conjure Mana Gem",
+  "icon": "inv_misc_gem_sapphire_02",
+  "section": "general",
+  "cost": "75% of base mana",
+  "cast": "Instant",
+  "description": "Conjures a mana gem that can be used to instantly restore 12103 mana."
+ },
+ {
+  "id": "time_warp",
+  "name": "Time Warp",
+  "icon": "ability_mage_timewarp",
+  "section": "general",
+  "cost": "26% of base mana",
+  "cast": "Instant",
+  "cooldown": "5 min",
+  "description": "Warp the flow of time, increasing melee, ranged, and spell casting speed by 30% for all party and raid members. Lasts 40 sec. Allies receiving this effect will become unstuck in time, and be unable to benefit from Bloodlust, Heroism, or Time Warp again for 10 min."
+ },
+ {
+  "id": "every_man_for_himself",
+  "name": "Will to Survive",
+  "icon": "spell_shadow_charm",
+  "section": "racial",
+  "race": "human",
+  "cast": "Instant",
+  "cooldown": "2 min",
+  "description": "Removes all movement impairing effects and all effects which cause loss of control of your character. This effect shares a cooldown with other similar effects."
+ },
+ {
+  "id": "stoneform",
+  "name": "Stoneform",
+  "icon": "spell_shadow_unholystrength",
+  "section": "racial",
+  "race": "dwarf",
+  "cast": "Instant",
+  "cooldown": "2 min",
+  "description": "Removes all poison, disease and bleed effects and reduces all damage taken by 10% for 8 sec."
+ },
+ {
+  "id": "escape_artist",
+  "name": "Escape Artist",
+  "icon": "ability_rogue_trip",
+  "section": "racial",
+  "race": "gnome",
+  "cast": "Instant",
+  "cooldown": "1.5 min",
+  "description": "Escape the effects of any immobilization or movement speed reduction effect."
+ },
+ {
+  "id": "shadowmeld",
+  "name": "Shadowmeld",
+  "icon": "ability_ambush",
+  "section": "racial",
+  "race": "night_elf",
+  "cast": "Instant",
+  "cooldown": "2 min",
+  "description": "Activate to slip into the shadows, reducing the chance for enemies to detect your presence. Lasts until cancelled or upon moving. Any threat is restored versus enemies still in combat upon cancellation of this effect."
+ },
+ {
+  "id": "gift_of_the_naaru",
+  "name": "Gift of the Naaru",
+  "icon": "spell_holy_holyprotection",
+  "section": "racial",
+  "race": "draenei",
+  "range": "40 yd range",
+  "cast": "Instant",
+  "cooldown": "3 min",
+  "description": "Heals the target for 20% of their total health over 15 sec."
+ },
+ {
+  "id": "darkflight",
+  "name": "Darkflight",
+  "icon": "ability_racial_darkflight",
+  "section": "racial",
+  "race": "worgen",
+  "cast": "Instant",
+  "cooldown": "2 min",
+  "description": "Activates your true form, increasing current movement speed by an additional 40% for 10 sec."
+ },
+ {
+  "id": "will_of_the_forsaken",
+  "name": "Will of the Forsaken",
+  "icon": "spell_shadow_raisedead",
+  "section": "racial",
+  "race": "undead",
+  "cast": "Instant",
+  "cooldown": "2 min",
+  "description": "Removes any Charm, Fear and Sleep effect. This effect shares a 30 sec cooldown with other similar effects."
+ },
+ {
+  "id": "berserking",
+  "name": "Berserking",
+  "icon": "racial_troll_berserk",
+  "section": "racial",
+  "race": "troll",
+  "cast": "Instant",
+  "cooldown": "3 min",
+  "description": "Increases your attack and casting speed by 20% for 10 sec."
+ },
+ {
+  "id": "arcane_torrent",
+  "name": "Arcane Torrent",
+  "icon": "spell_shadow_teleport",
+  "section": "racial",
+  "race": "blood_elf",
+  "cast": "Instant",
+  "cooldown": "2 min",
+  "description": "Silence all enemies within 8 yards for 2 sec and increases your Rage by 15. Non-player victim spellcasting is also interrupted for 3 sec."
+ },
+ {
+  "id": "rocket_barrage",
+  "name": "Rocket Barrage",
+  "icon": "inv_gizmo_rocketlauncher",
+  "section": "racial",
+  "race": "goblin",
+  "cast": "Instant",
+  "cooldown": "2 min",
+  "description": "Launches your belt rockets at an enemy, dealing (1 + 85 * 2) fire damage."
+ },
+ {
+  "id": "synapse_springs",
+  "name": "Synapse Springs",
+  "icon": "spell_shaman_elementaloath",
+  "section": "items",
+  "cast": "Instant",
+  "cooldown": "1 min",
+  "description": "Requires the Synapse Springs glove tinker (Engineering). Increases your highest primary stat by 480 for 10 sec."
+ },
+ {
+  "id": "potion",
+  "name": "Volcanic Potion",
+  "icon": "inv_potiond_3",
+  "section": "items",
+  "cast": "Instant",
+  "cooldown": "1 min",
+  "description": "Increases your Intellect by 1200 for 25 sec."
+ }
+]

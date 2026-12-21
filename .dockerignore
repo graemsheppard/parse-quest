@@ -1,0 +1,9 @@
+**/node_modules
+**/dist
+.yarn/cache
+.yarn/unplugged
+.yarn/install-state.gz
+.git
+apps/server/data
+plan.md
+*.tsbuildinfo

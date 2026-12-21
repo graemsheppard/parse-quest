@@ -1,0 +1,26 @@
+{
+  "name": "@parse-quest/server",
+  "version": "0.1.2",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc --noEmit",
+    "start": "tsx src/index.ts",
+    "type-check": "tsc --noEmit",
+    "sim": "tsx scripts/simulate.ts",
+    "ai-gear": "tsx scripts/aiGearReport.ts",
+    "import-data": "node scripts/importWowsimsData.mjs"
+  },
+  "dependencies": {
+    "@parse-quest/shared": "*",
+    "express": "^4.18.2",
+    "ws": "^8.23.3",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.21",
+    "@types/node": "^20.11.5",
+    "@types/ws": "^8.18.2",
+    "tsx": "^4.7.0",
+    "typescript": "^5.3.3"
+  }
+}

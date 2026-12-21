@@ -1,0 +1,17 @@
+{
+  "name": "parse-quest",
+  "private": true,
+  "version": "0.1.2",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently \"yarn workspace @parse-quest/client dev\" \"yarn workspace @parse-quest/server dev\"",
+    "build": "yarn workspace @parse-quest/shared build && yarn workspace @parse-quest/server build && yarn workspace @parse-quest/client build",
+    "type-check": "yarn workspace @parse-quest/shared type-check && yarn workspace @parse-quest/server type-check && yarn workspace @parse-quest/client type-check"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}

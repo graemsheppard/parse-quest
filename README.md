@@ -1,78 +1,53 @@
 # Parse Quest
 
-A game where you play a World of Warcraft: Cataclysm Classic DPS rotation by hand against raid bosses. It is a game, not a simulator: you press the buttons, and the server decides what happens.
+A web game where you play a World of Warcraft: Cataclysm Classic DPS rotation by hand against raid bosses. You press the buttons and try to out-damage everyone else in the raid.
 
-You can play alone or share a room with friends. Bots fill out the raid and follow the same priority lists the simulation community uses.
+It is a TypeScript monorepo: a React client and a Node server.
 
-## What you can do
+## Classes
 
-- Play **Arms Warrior** or **Fire Mage**. Several classes can fight the same boss in one room.
-- Fight the Tier 11 raids (Blackwing Descent, The Bastion of Twilight, Throne of the Four Winds) and Firelands.
-- Gear up from boss drops and trash loot, with random suffixes, gems (including meta gems and their requirements), enchants, reforging, set bonuses and trinket procs.
-- Pick talents and glyphs (prime, major and minor), and choose consumables.
-- Watch your buffs, cooldowns and a live damage meter during the fight.
+- **Arms Warrior**
+- **Fire Mage**
 
-Your progress is saved in your browser's local storage. The server keeps no accounts and no player data.
+You can bring several classes into the same fight.
 
-## How it works
+## The fight
 
-- The server is authoritative. It runs the fight, rolls the attack tables and checks every cast.
-- Only the live fight uses a WebSocket (`/ws?room=<code>`). Everything else is a plain REST call.
-- Rooms live in server memory, so the server runs as a single instance.
-- Mechanics, formulas and item data follow [wowsims/cata](https://github.com/wowsims/cata), which models Cataclysm Classic 4.4.x.
-- The Arms Warrior bots use SimC-style action priority lists. The Fire Mage bots use the wowsims Fire priority list.
+- You get a 10 second pull countdown, then you cast abilities against the boss in real time.
+- Bots fill out the raid. They play their class with a standard priority list, and you compete with them on damage.
+- Each boss has an enrage timer. If it isn't dead in time, you lose.
+- You win by killing the boss with the highest damage in the raid. Beat it without top damage and you get nothing.
+- Play alone against bots, or share a room with friends.
+- Pick a difficulty from one to five skulls. Higher difficulty means smarter bots and better loot.
 
-Design notes and verified mechanics are in [plan.md](plan.md).
+## Raids
 
-## Getting started
-
-You need Node 24 and Yarn 3.5.1 (Corepack handles Yarn).
-
-```
-yarn install
-yarn dev
-```
-
-This starts the server on port 3001 and the Vite client on port 5173. Open http://localhost:5173.
-
-| Command | What it does |
+| Raid | Bosses |
 | --- | --- |
-| `yarn dev` | Server and client together, with reload |
-| `yarn build` | Builds shared, server and client |
-| `yarn type-check` | Type-checks all three workspaces |
+| Blackwing Descent (Tier 11) | Magmaw, Omnotron Defense System, Maloriak, Atramedes, Chimaeron, Nefarian |
+| Throne of the Four Winds (Tier 11) | Conclave of Wind, Al'Akir |
+| Bastion of Twilight (Tier 11) | Halfus Wyrmbreaker, Valiona & Theralion, Ascendant Council, Cho'gall |
+| Firelands (Tier 12) | Shannox, Lord Rhyolith, Alysrazor, Beth'tilac, Baleroc the Gatekeeper, Majordomo Staghelm, Ragnaros |
 
-Useful scripts in `apps/server`:
+Each boss recommends an item level. Tier 11 bosses run from 356 to 369, and Firelands runs from 371 to 389. The boss list shows how your gear compares.
 
-| Command | What it does |
-| --- | --- |
-| `yarn sim` | Headless DPS run |
-| `yarn ai-gear` | Reports the bot gear sets and their DPS |
-| `yarn import-data <wowsimsDir>` | Re-imports item, gem and enchant data from a wowsims checkout |
+Dragon Soul is not in the game yet.
 
-## Project layout
+## Gear and loot
 
-```
-apps/client      Vite, React and TypeScript
-apps/server      Express, ws and zod, run with tsx
-  src/engine     fight engine and the mage simulation
-  src/apl        action priority list parser and bot brain
-  src/game       characters, loot, rooms, gear rules
-  src/data       catalog and generated item data
-packages/shared  types and rules used by both sides
-```
+- Bosses drop gear for your class, and each kill can also give bonus items from the raid's other bosses and trash. Firelands drops heroic versions when you beat a boss on a difficulty that gives heroic loot.
+- Gear has gems (including meta gems with their requirements), enchants, reforging, random suffixes, set bonuses and trinket effects.
+- Hold Shift while hovering an item to see how it compares with what you're wearing.
+- Items you don't want go in your stash.
 
-All files are camelCase.
+## Your character
 
-## Deploying
+- Choose a race, talents, glyphs (prime, major and minor) and consumables.
+- Customize your fight screen layout and key bindings.
+- Your characters and progress are saved in your browser. There are no accounts.
 
-The root `Dockerfile` builds one container that serves the client, the API and the WebSocket on port 3001. Health check: `GET /api/health`, which returns `{ status, version, rooms }`.
+## License
 
-Rooms are held in memory, so a deploy ends any fights in progress.
+[PolyForm Noncommercial 1.0.0](LICENSE). Free for personal and other noncommercial use, not for commercial use.
 
-## Credits and legal
-
-- Game mechanics, item data and priority lists come from [wowsims/cata](https://github.com/wowsims/cata), MIT licensed, Copyright (c) 2022 wowsims team.
-- Spell and talent text comes from public Cataclysm Classic tooltip data.
-- World of Warcraft, Cataclysm and all related names, icons and artwork are trademarks and property of Blizzard Entertainment, Inc. This is a fan project. It is not affiliated with or endorsed by Blizzard Entertainment, and those assets are not covered by this repository's license.
-
-The code is released under the [PolyForm Noncommercial License 1.0.0](LICENSE). You can use it for personal use, study and other noncommercial purposes. You cannot sell it or use it commercially. This is a source-available license, not an open source one.
+This is a fan project and is not affiliated with Blizzard Entertainment. World of Warcraft and its names, icons and artwork belong to Blizzard.

@@ -783,7 +783,7 @@ export function FightScreen({ character, bossId: initialBossId, roomCode, onLeav
                   return first ? (
                     <p className="resultVerdict won">You beat {bossName} with top damage{loot.length > 0 ? ' and earned loot' : ''}</p>
                   ) : (
-                    <p className="resultVerdict lost">You were not DPS. Try again?</p>
+                    <p className="resultVerdict lost">You were not top DPS. Try again?</p>
                   )
                 })()}
                 {!result.bossDefeated && <p className="resultVerdict lost">{bossName} enraged before it fell. Try again?</p>}

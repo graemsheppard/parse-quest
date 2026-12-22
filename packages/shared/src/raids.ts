@@ -51,6 +51,7 @@ export const RAIDS: RaidInfo[] = [
       { id: 'valiona', name: 'Valiona & Theralion' },
       { id: 'ascendant-council', name: 'Ascendant Council' },
       { id: 'chogall', name: "Cho'gall" },
+      { id: 'sinestra', name: 'Sinestra' },
     ],
     requires: [],
   },
@@ -77,13 +78,12 @@ export const RAIDS: RaidInfo[] = [
     tagline: 'The end of days, at the Wyrmrest Temple.',
     bosses: [
       { id: 'morchok', name: 'Morchok' },
-      { id: 'zonozz', name: "Warlord Zon'ozz" },
       { id: 'yorsahj', name: "Yor'sahj the Unsleeping" },
+      { id: 'zonozz', name: "Warlord Zon'ozz" },
       { id: 'hagara', name: 'Hagara the Stormbinder' },
       { id: 'ultraxion', name: 'Ultraxion' },
       { id: 'blackhorn', name: 'Warmaster Blackhorn' },
-      { id: 'spine', name: 'Spine of Deathwing' },
-      { id: 'madness', name: 'Madness of Deathwing' },
+      { id: 'deathwing', name: 'Deathwing' },
     ],
     requires: ['ragnaros'],
   },
@@ -98,10 +98,6 @@ export const raidUnlocked = (raid: RaidInfo, cleared: readonly string[]) => raid
 export const RECOMMENDED_ILVL_FIRST = 356
 /** Average item level the last Tier 11 bosses (Al'Akir, Nefarian, Cho'gall) expect. 372 is heroic, so Tier 11 tops out at 369 and does not demand perfect gear. */
 export const RECOMMENDED_ILVL_LAST = 369
-/** Full best-in-slot, which the last Dragon Soul boss will expect once Dragon Soul is implemented. */
-const ILVL_BEST_IN_SLOT = 408
-/** Where Dragon Soul (not implemented yet) starts, just above the heroic Firelands level. */
-const ILVL_DRAGON_SOUL = 392
 
 /** Every raid boss in order of increasing difficulty. */
 export const BOSS_PROGRESSION: string[] = RAIDS.flatMap((r) => r.bosses.map((b) => b.id))
@@ -126,18 +122,25 @@ export const FIRELANDS_ILVL: Record<string, number> = {
   ragnaros: 389,
 }
 
+/** Dragon Soul bosses come in four groups of rising difficulty: Morchok and Yor'sahj, Zon'ozz and Hagara, Ultraxion and Blackhorn, then Deathwing. */
+export const DRAGON_SOUL_ILVL: Record<string, number> = {
+  morchok: 394, yorsahj: 394,
+  zonozz: 400, hagara: 400,
+  ultraxion: 406, blackhorn: 406,
+  deathwing: 410,
+}
+
+/** Sinestra sits above Cho'gall: a little more gear than the top of Tier 11 expects. */
+export const SINESTRA_ILVL = 375
+
 /**
- * Recommended average item level for a boss. The first three raids use their group's level (intro, middle or end) and
- * Firelands uses its four groups (371 to 389). Dragon Soul (not implemented yet) climbs in even steps from just above
- * heroic Firelands to full best-in-slot at the last boss. The AI gear sets for the first four raids are tuned to this.
+ * Recommended average item level for a boss. The first three raids use their group's level (intro, middle or end),
+ * Sinestra a little over the top of Tier 11, Firelands its four groups (371 to 389) and Dragon Soul its four groups
+ * (394 to 410). The AI gear sets are tuned to these.
  */
 export function recommendedItemLevel(bossId: string): number | undefined {
+  if (bossId === 'sinestra') return SINESTRA_ILVL
   const tier = BOSS_TIERS[bossId]
   if (tier) return TIER_ILVL[tier]
-  const fire = FIRELANDS_ILVL[bossId]
-  if (fire) return fire
-  const raid = raidOfBoss(bossId)
-  if (!raid) return undefined
-  const t = raid.bosses.findIndex((b) => b.id === bossId) / (raid.bosses.length - 1)
-  return Math.round(ILVL_DRAGON_SOUL + (ILVL_BEST_IN_SLOT - ILVL_DRAGON_SOUL) * t)
+  return FIRELANDS_ILVL[bossId] ?? DRAGON_SOUL_ILVL[bossId]
 }

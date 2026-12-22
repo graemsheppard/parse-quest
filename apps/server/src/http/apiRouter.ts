@@ -38,6 +38,7 @@ const equipBody = z.object({
   randomSuffixId: z.number().int().optional(),
   gemIds: z.array(z.number().int().nullable()).max(6).optional(),
   enchantId: z.number().int().optional(),
+  tinkerId: z.number().int().optional(),
   reforgeId: z.number().int().optional(),
 })
 const glyphsBody = z.object({ slots: z.array(z.enum(GLYPH_IDS).nullable()) })

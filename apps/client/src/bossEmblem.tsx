@@ -66,6 +66,7 @@ const LOOK: Record<string, [Glyph, string, string, string]> = {
   halfus: ['fang', '#1a1020', '#4a2a6b', '#d9a6ff'],
   valiona: ['twin', '#120c2a', '#3a2a8a', '#9ad0ff'],
   'ascendant-council': ['ring', '#1e1020', '#7a2a2a', '#ffd0a0'],
+  sinestra: ['wing', '#14081c', '#5a1a7a', '#ff9ae0'],
   chogall: ['eye', '#150a20', '#5a1a6b', '#ff7ad0'],
   bethtilac: ['web', '#1c0f0a', '#5a2a1a', '#f0c8a0'],
   rhyolith: ['peak', '#1a0a06', '#8a3a10', '#ffb066'],
@@ -80,8 +81,7 @@ const LOOK: Record<string, [Glyph, string, string, string]> = {
   hagara: ['crystal', '#0a1a30', '#2a6aa8', '#d0f0ff'],
   ultraxion: ['hourglass', '#18102a', '#6a4aa0', '#ffe08a'],
   blackhorn: ['blade', '#14161a', '#4a4030', '#e0c890'],
-  spine: ['tower', '#1a1410', '#5a3a1c', '#f0c890'],
-  madness: ['crack', '#0a0608', '#5a1018', '#ff4a3a'],
+  deathwing: ['crack', '#0a0608', '#5a1018', '#ff4a3a'],
 }
 
 export function BossEmblem({ id }: { id: string }) {

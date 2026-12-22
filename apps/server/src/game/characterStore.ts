@@ -30,6 +30,7 @@ import {
   type TalentAllocation,
   type WowClass,
 } from '@parse-quest/shared'
+import { isTinkerEnchant } from '@parse-quest/shared'
 import { ENCHANTS_BY_ID, GEMS_BY_ID, ITEMS_BY_ID, REFORGES_BY_ID, RANDOM_SUFFIX_STATS, decodeTalentString } from '../data/catalog'
 import { gearPreset, GEAR_PRESET_IDS, MAGE_PRESET_IDS, type GearPresetId, type MagePresetId } from '../data/gearPresets'
 import { computeMageSetup, type MageSetup } from '../engine/mage/mageSetup'
@@ -188,6 +189,12 @@ export class CharacterStore {
   /** Equip an item (with optional gems, enchant, reforge and random suffix). */
   equip(id: string, slot: GearSlot, spec: EquippedItemSpec): Character {
     const character = this.getEditable(id)
+    // a tinker or embroidery saved in the enchant field (older saves, presets) moves to its own field so both can be worn
+    const saved = spec.enchantId !== undefined ? ENCHANTS_BY_ID.get(spec.enchantId) : undefined
+    if (saved && isTinkerEnchant(saved)) {
+      const { enchantId, ...rest } = spec
+      spec = { ...rest, tinkerId: spec.tinkerId ?? enchantId }
+    }
     const item = ITEMS_BY_ID.get(spec.itemId)
     if (!item) throw new HttpError(404, `Item '${spec.itemId}' not found`)
     if (!itemFitsSlot(item, slot)) throw new HttpError(400, `${item.name} cannot be equipped in slot '${slot}'`)
@@ -216,6 +223,11 @@ export class CharacterStore {
       const enchant = ENCHANTS_BY_ID.get(spec.enchantId)
       if (!enchant) throw new HttpError(404, `Enchant '${spec.enchantId}' not found`)
       if (!enchant.slots.includes(item.slot)) throw new HttpError(400, `${enchant.name} cannot be applied to ${item.name}`)
+    }
+    if (spec.tinkerId !== undefined) {
+      const tinker = ENCHANTS_BY_ID.get(spec.tinkerId)
+      if (!tinker || !isTinkerEnchant(tinker)) throw new HttpError(404, `Tinker '${spec.tinkerId}' not found`)
+      if (!tinker.slots.includes(item.slot)) throw new HttpError(400, `${tinker.name} cannot be applied to ${item.name}`)
     }
     if (spec.reforgeId !== undefined) {
       const reforge = REFORGES_BY_ID.get(spec.reforgeId)

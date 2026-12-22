@@ -76,6 +76,7 @@ export type AbilityId = (typeof ABILITY_IDS)[number]
 export const BUFF_IDS = [
   'synapse_springs',
   'hyperspeed_acceleration',
+  'tentacle_of_the_old_ones',
   'swordguard_embroidery',
   'hurricane',
   'deadly_calm',
@@ -150,7 +151,7 @@ export const BUFF_IDS = [
 
 export type BuffId = (typeof BUFF_IDS)[number]
 
-export type DamageSource = AbilityId | 'auto_attack' | 'strikes_of_opportunity' | 'deep_wounds' | 'fiery_attack' | 'bone_link_fetish' | 'pyroblast_dot' | 'living_bomb_dot' | 'living_bomb_explosion' | 'combustion_dot' | 'ignite' | 'flame_orb_tick' | 'flame_orb_explosion' | 'mirror_image_hit' | 'avalanche' | 'darkmoon_hurricane' | 'darkmoon_volcano' | 'vial_of_shadows' | 'cunning_of_the_cruel' | 'rathrak'
+export type DamageSource = AbilityId | 'auto_attack' | 'strikes_of_opportunity' | 'deep_wounds' | 'fiery_attack' | 'bone_link_fetish' | 'pyroblast_dot' | 'living_bomb_dot' | 'living_bomb_explosion' | 'combustion_dot' | 'ignite' | 'flame_orb_tick' | 'flame_orb_explosion' | 'mirror_image_hit' | 'avalanche' | 'darkmoon_hurricane' | 'darkmoon_volcano' | 'vial_of_shadows' | 'cunning_of_the_cruel' | 'rathrak' | 'mind_flay'
 
 export type DamageSchool = 'physical' | 'bleed' | 'fire' | 'nature' | 'shadow'
 
@@ -163,7 +164,7 @@ const NATURE_SOURCES = new Set<string>(['avalanche', 'darkmoon_hurricane', 'rath
 export function damageSchool(source: DamageSource): DamageSchool {
   if (source === 'rend' || source === 'deep_wounds') return 'bleed'
   if (source === 'fiery_attack' || source === 'rocket_barrage') return 'fire'
-  if (source === 'cunning_of_the_cruel') return 'shadow'
+  if (source === 'cunning_of_the_cruel' || source === 'mind_flay') return 'shadow'
   if (NATURE_SOURCES.has(source)) return 'nature'
   if (MAGE_SOURCES.has(source) || source === 'darkmoon_volcano') return 'fire'
   return 'physical'

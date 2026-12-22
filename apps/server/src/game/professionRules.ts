@@ -21,6 +21,8 @@ export function gearProblem(slot: GearSlot, spec: GearSet[GearSlot], professions
   }
   const enchant = spec.enchantId !== undefined ? ENCHANTS_BY_ID.get(spec.enchantId) : undefined
   if (enchant && !has(professions, enchant.requiredProfession)) return `${enchant.name} requires ${enchant.requiredProfession}`
+  const tinker = spec.tinkerId !== undefined ? ENCHANTS_BY_ID.get(spec.tinkerId) : undefined
+  if (tinker && !has(professions, tinker.requiredProfession)) return `${tinker.name} requires ${tinker.requiredProfession}`
   const extras = (spec.gemIds ?? []).slice(item.sockets.length).filter(Boolean).length
   if (extras > extraSocketsAllowed(slot, professions)) return 'That item has no extra socket for your professions'
   return null
@@ -41,6 +43,8 @@ export function sanitizeGear(gear: GearSet, professions: readonly ProfessionId[]
     const next = { ...spec, gemIds: gemIds.slice(0, keep) }
     const enchant = next.enchantId !== undefined ? ENCHANTS_BY_ID.get(next.enchantId) : undefined
     if (enchant && !has(professions, enchant.requiredProfession)) delete next.enchantId
+    const tinker = next.tinkerId !== undefined ? ENCHANTS_BY_ID.get(next.tinkerId) : undefined
+    if (tinker && !has(professions, tinker.requiredProfession)) delete next.tinkerId
     gear[slot] = next
   }
 }
@@ -59,6 +63,8 @@ export function inferProfessions(gear: GearSet): ProfessionId[] {
     }
     const enchantNeed = spec.enchantId !== undefined ? ENCHANTS_BY_ID.get(spec.enchantId)?.requiredProfession : undefined
     if (enchantNeed) found.add(enchantNeed)
+    const tinkerNeed = spec.tinkerId !== undefined ? ENCHANTS_BY_ID.get(spec.tinkerId)?.requiredProfession : undefined
+    if (tinkerNeed) found.add(tinkerNeed)
     if ((slot === 'wrist' || slot === 'hands') && (spec.gemIds ?? []).slice(item.sockets.length).some(Boolean)) found.add('blacksmithing')
   }
   return [...found].slice(0, MAX_PROFESSIONS)

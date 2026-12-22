@@ -131,4 +131,6 @@ export const SOUND_URLS: Record<string, string | string[]> = {
   icy_veins: [`${Z}/48/568112/IceVeinsE.ogg`, `${Z}/179/568243/IceVeinsC.ogg`, `${Z}/191/568767/IceVeinsA.ogg`, `${Z}/4/569092/IceVeinsD.ogg`, `${Z}/29/569117/IceVeinsF.ogg`, `${Z}/4/569604/IceVeinsB.ogg`],
   cold_snap: [`${Z}/165/569765/IceCast.ogg`, `${Z}/19/568083/FrostWardTarget.ogg`],
   ice_barrier: `${Z}/186/569018/IceBarrirerImpact.ogg`,
+  // the tentacle from Gurthalak channelling Mind Flay
+  mind_flay: `${Z}/179/569779/HolyMissileLoop.ogg`,
 }

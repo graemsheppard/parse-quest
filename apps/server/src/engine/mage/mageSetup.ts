@@ -10,6 +10,7 @@ import {
   type Stats,
   type TalentAllocation,
 } from '@parse-quest/shared'
+import { hasEnchantId } from '@parse-quest/shared'
 import { ITEMS_BY_ID } from '../../data/catalog'
 import { resolveConsumables, type ResolvedConsumables } from '../../data/consumables'
 import { equippedItems, hasCritMeta, setPieceCounts, sumGearStats } from '../../data/gearStats'
@@ -164,8 +165,8 @@ export function computeMageSetup(
     hasMeta,
     sets: setPieceCounts(gear),
     trinkets,
-    synapseSprings: gear.hands?.enchantId === 4179,
-    hyperspeed: gear.hands?.enchantId === 3604,
+    synapseSprings: hasEnchantId(gear.hands, 4179),
+    hyperspeed: hasEnchantId(gear.hands, 3604),
     enchantProcs: enchantProcsFor(gear),
     base: { intellectPre, intellectMultiplier, flatSpellPower, flatCritPercent },
   }

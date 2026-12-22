@@ -165,8 +165,17 @@ export interface EquippedItemSpec {
   /** One gem id (or null for empty socket) per socket. */
   gemIds?: (number | null)[]
   enchantId?: number
+  /** An Engineering tinker or Tailoring embroidery: it goes on top of the normal enchant of the same piece. */
+  tinkerId?: number
   reforgeId?: number
 }
+
+/** Glove, belt and cloak add-ons from Engineering and Tailoring stack with the slot's normal enchant. */
+export const isTinkerEnchant = (e: Pick<EnchantInfo, 'slots' | 'requiredProfession'>): boolean =>
+  (e.requiredProfession === 'engineering' || e.requiredProfession === 'tailoring') && e.slots.some((s) => s === 'hands' || s === 'waist' || s === 'back')
+
+/** Whether a piece carries this enchant or tinker (older saves keep a tinker in the enchant field). */
+export const hasEnchantId = (spec: Pick<EquippedItemSpec, 'enchantId' | 'tinkerId'> | undefined, id: number): boolean => spec?.enchantId === id || spec?.tinkerId === id
 
 export type GearSet = Partial<Record<GearSlot, EquippedItemSpec>>
 

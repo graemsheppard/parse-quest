@@ -1,4 +1,4 @@
-// Tunes Tier 11 by default; pass a raid id (firelands) to tune that raid's bosses instead. Dragon Soul is not implemented yet.
+// Tunes Tier 11 by default; pass a raid id (firelands, dragon-soul) to tune that raid's bosses instead.
 // Tunes each encounter's AI gear set so DPS rises in a straight line with the recommended item level, then saves the
 // sets to src/data/generated/aiGearSets.json:  npx tsx scripts/aiGearTune.ts
 //   first boss  = the best set at the first boss's item level (the pre-raid best-in-slot level)

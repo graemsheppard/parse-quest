@@ -26,16 +26,17 @@ You can bring several classes into the same fight.
 | --- | --- |
 | Blackwing Descent (Tier 11) | Magmaw, Omnotron Defense System, Maloriak, Atramedes, Chimaeron, Nefarian |
 | Throne of the Four Winds (Tier 11) | Conclave of Wind, Al'Akir |
-| Bastion of Twilight (Tier 11) | Halfus Wyrmbreaker, Valiona & Theralion, Ascendant Council, Cho'gall |
+| Bastion of Twilight (Tier 11) | Halfus Wyrmbreaker, Valiona & Theralion, Ascendant Council, Cho'gall, Sinestra |
 | Firelands (Tier 12) | Shannox, Lord Rhyolith, Alysrazor, Beth'tilac, Baleroc the Gatekeeper, Majordomo Staghelm, Ragnaros |
+| Dragon Soul (Tier 13) | Morchok, Yor'sahj the Unsleeping, Warlord Zon'ozz, Hagara the Stormbinder, Ultraxion, Warmaster Blackhorn, Deathwing |
 
-Each boss recommends an item level. Tier 11 bosses run from 356 to 369, and Firelands runs from 371 to 389. The boss list shows how your gear compares.
+Each boss recommends an item level. Tier 11 bosses run from 356 to 369 (Sinestra expects 375), Firelands from 371 to 389, and Dragon Soul from 394 to 410. The boss list shows how your gear compares.
 
-Dragon Soul is not in the game yet.
+Dragon Soul's bosses come in four steps: Morchok and Yor'sahj, then Zon'ozz and Hagara, then Ultraxion and Blackhorn, and finally Deathwing, whose loot is the Spine and Madness drops together. Sinestra was heroic-only, so she drops the same loot on every difficulty.
 
 ## Gear and loot
 
-- Bosses drop gear for your class, and each kill can also give bonus items from the raid's other bosses and trash. Firelands drops heroic versions when you beat a boss on a difficulty that gives heroic loot.
+- Bosses drop gear for your class, and each kill can also give bonus items from the raid's other bosses and trash. Firelands and Dragon Soul drop heroic versions when you beat a boss on a difficulty that gives heroic loot.
 - Gear has gems (including meta gems with their requirements), enchants, reforging, random suffixes, set bonuses and trinket effects.
 - Hold Shift while hovering an item to see how it compares with what you're wearing.
 - Items you don't want go in your stash.

@@ -47,6 +47,14 @@ import {
 const COMMUNION_DAMAGE = 1.03
 
 /** Spells that only apply a timed aura in this fight (the rest of their effect has nothing to act on). */
+/** Gurthalak's tentacle: base Mind Flay tick damage by item (raid finder, normal, heroic), how long it stays, and how many can be out at once. */
+const GURTHALAK_TICK: Record<number, number> = { 78487: 9881, 77191: 11155, 78478: 12591 }
+const TENTACLE_MS = 12000
+const TENTACLE_LIMIT = 3
+const TENTACLE_CRIT_MULTIPLIER = 1.5
+/** A level 88 boss resists this much of a spell that has no hit rating behind it. */
+const SPELL_MISS_PERCENT = 17
+
 const AURA_ONLY_MS: Record<string, number> = {
   sweeping_strikes: 10000,
   throwdown: 5000,
@@ -169,6 +177,8 @@ export class Fight {
   private readonly physicalDamageTaken = 1.04
   private readonly bleedDamageTaken = 1.3
   private readonly statAuras = new Map<string, Partial<Stats>>()
+  /** Gurthalak's Tentacles of the Old Ones that are out, by owner: when each one leaves. */
+  private readonly tentacles = new Map<string, number[]>()
 
   constructor(
     bossDef: BossDef,
@@ -736,6 +746,8 @@ export class Fight {
       if (e.maxStacks && e.maxStacks > 1) this.gain(p, aura, e.durationMs ?? 20000, { addStack: true, maxStacks: e.maxStacks, stackStats: e.stats })
       else this.gain(p, aura, e.durationMs ?? 20000, { stats: e.stats })
     }
+    const gurthalak = s.trinkets.find((t) => GURTHALAK_TICK[t.itemId] !== undefined)
+    if (gurthalak && this.rng() < 0.02) this.summonTentacle(p, GURTHALAK_TICK[gurthalak.itemId]!)
     if (s.landslide && this.rng() < (1 * s.weapon.speed) / 60) {
       this.gain(p, 'landslide', DURATIONS.landslide, { stats: { attackPower: 1000 } })
     }
@@ -746,6 +758,39 @@ export class Fight {
       p.icds.set('swordguard', this.now + 55000)
       this.gain(p, 'swordguard_embroidery', 15000, { stats: { attackPower: 1000 } })
     }
+  }
+
+  /** Gurthalak: a Tentacle of the Old Ones fights beside you for 12 sec, channelling Mind Flay (three ticks of shadow damage, then straight into the next one). */
+  private summonTentacle(p: PlayerSim, tick: number): void {
+    const out = (this.tentacles.get(p.id) ?? []).filter((end) => end > this.now)
+    this.tentacles.set(p.id, out)
+    if (out.length >= TENTACLE_LIMIT) return
+    const end = this.now + TENTACLE_MS
+    out.push(end)
+    this.at(this.now + 1000 + 500 * this.rng(), () => this.tentacleFlay(p, end, tick))
+  }
+
+  private tentacleFlay(p: PlayerSim, end: number, tick: number): void {
+    if (this.finished || this.now >= end) return
+    // the tentacle borrows its owner's spell hit and crit; a miss is retried at once
+    const hit = 1 - Math.max(0, SPELL_MISS_PERCENT - p.hitPercent) / 100
+    if (this.rng() >= hit) {
+      this.emit({ type: 'miss', sourceId: p.id, abilityId: 'mind_flay' })
+      this.at(this.now + 1, () => this.tentacleFlay(p, end, tick))
+      return
+    }
+    // the cast event is what plays the Mind Flay sound for the owner
+    this.emit({ type: 'cast', sourceId: p.id, abilityId: 'mind_flay' })
+    for (let i = 1; i <= 3; i++) {
+      this.at(this.now + i * 1000, () => {
+        if (this.finished || this.now > end) return
+        const crit = this.rng() < this.critChance(p, 0)
+        const damage = tick * TWO_HAND_SPECIALIZATION * (p.has('wrecking_crew') ? 1 + 0.05 * p.rank('wreckingCrew') : 1) * (crit ? TENTACLE_CRIT_MULTIPLIER : 1)
+        this.count(p, 'mind_flay', crit ? 'crit' : 'hit')
+        this.applyDamage(p, 'mind_flay', damage, crit)
+      })
+    }
+    this.at(this.now + 3000, () => this.tentacleFlay(p, end, tick))
   }
 
   private procDeepWounds(p: PlayerSim): void {
@@ -1415,6 +1460,11 @@ export class Fight {
     return { durationMs: Math.max(0, this.combatTime), bossDefeated: this.bossDefeated, players }
   }
 
+  private tentacleBuff(p: PlayerSim): { id: string; remainingMs: number; stacks: number }[] {
+    const out = (this.tentacles.get(p.id) ?? []).filter((end) => end > this.now)
+    return out.length ? [{ id: 'tentacle_of_the_old_ones', remainingMs: Math.max(...out) - this.now, stacks: out.length }] : []
+  }
+
   private snapshotMage(m: MageActor): PlayerSnapshot {
     const snap = m.snapshot(m.damage / (Math.max(this.combatTime, 1) / 1000))
     for (const [key, s] of this.breakdown) {
@@ -1449,9 +1499,12 @@ export class Fight {
       cooldowns,
       sources,
       blocked,
-      buffs: [...p.auras]
-        .filter(([id]) => id !== 'battle_stance' && id !== 'berserker_stance')
-        .map(([id, a]) => ({ id, remainingMs: a.expiresAt - this.now, stacks: a.stacks })),
+      buffs: [
+        ...[...p.auras]
+          .filter(([id]) => id !== 'battle_stance' && id !== 'berserker_stance')
+          .map(([id, a]) => ({ id, remainingMs: a.expiresAt - this.now, stacks: a.stacks })),
+        ...this.tentacleBuff(p),
+      ],
       rendRemainingMs: p.rend ? Math.max(0, p.rend.endsAt - this.now) : 0,
       deepWoundsRemainingMs: p.deepWounds ? Math.max(0, p.deepWounds.endsAt - this.now) : 0,
     }

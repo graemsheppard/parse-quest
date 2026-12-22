@@ -14,6 +14,7 @@ import {
   type SocketColor,
   type Stats,
 } from '@parse-quest/shared'
+import { isTinkerEnchant } from '@parse-quest/shared'
 import { gearApi, type RandomSuffix } from './api'
 import { iconUrl } from './abilityUi'
 import { qualityColor, raceLabel, slotLabel, statName, statText } from './format'
@@ -124,6 +125,14 @@ export function GearScreen({ character, onChange, actions = [] }: Props) {
     if (!equipped) return
     run(() => gearApi.equip(character.id, slot, { ...equipped.spec, ...patch }))
   }
+
+  // Engineering tinkers and Tailoring embroideries stack with the normal enchant, so they have their own choice
+  const regularEnchants = enchants.filter((en) => !isTinkerEnchant(en))
+  const tinkerOptions = enchants.filter((en) => isTinkerEnchant(en))
+  // older saves kept a tinker in the enchant field
+  const savedTinker = equipped?.spec.enchantId !== undefined && tinkerOptions.some((t) => t.id === equipped.spec.enchantId) ? equipped.spec.enchantId : undefined
+  const enchantValue = savedTinker ? undefined : equipped?.spec.enchantId
+  const tinkerValue = equipped?.spec.tinkerId ?? savedTinker
 
   const reforgeOptions = useMemo(() => {
     if (!equipped || !catalog) return []
@@ -296,15 +305,28 @@ export function GearScreen({ character, onChange, actions = [] }: Props) {
               )}
               <label>
                 Enchant
-                <select value={equipped.spec.enchantId ?? ''} disabled={busy} onChange={(e) => updateSpec({ enchantId: e.target.value ? Number(e.target.value) : undefined })}>
+                <select value={enchantValue ?? ''} disabled={busy} onChange={(e) => updateSpec({ enchantId: e.target.value ? Number(e.target.value) : undefined, ...(savedTinker && equipped.spec.tinkerId === undefined ? { tinkerId: savedTinker } : {}) })}>
                   <option value="">None</option>
-                  {enchants.map((en) => (
+                  {regularEnchants.map((en) => (
                     <option key={en.id} value={en.id} disabled={lacks(en.requiredProfession)}>
                       {en.name}{lacks(en.requiredProfession) ? ` (needs ${professionName(en.requiredProfession!)})` : ''}
                     </option>
                   ))}
                 </select>
               </label>
+              {tinkerOptions.length > 0 && (
+                <label>
+                  Tinker
+                  <select value={tinkerValue ?? ''} disabled={busy} onChange={(e) => updateSpec({ tinkerId: e.target.value ? Number(e.target.value) : undefined, ...(savedTinker ? { enchantId: undefined } : {}) })}>
+                    <option value="">None</option>
+                    {tinkerOptions.map((en) => (
+                      <option key={en.id} value={en.id} disabled={lacks(en.requiredProfession)}>
+                        {en.name}{lacks(en.requiredProfession) ? ` (needs ${professionName(en.requiredProfession!)})` : ''}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              )}
               <label>
                 Reforge
                 <select value={equipped.spec.reforgeId ?? ''} disabled={busy} onChange={(e) => updateSpec({ reforgeId: e.target.value ? Number(e.target.value) : undefined })}>

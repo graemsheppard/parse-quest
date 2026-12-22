@@ -33,6 +33,7 @@ export const AURA_INFO: Record<string, { name: string; text: string }> = {
   power_torrent: { name: 'Power Torrent', text: 'Intellect increased by 500 for 12 sec. Proc from your Power Torrent weapon enchant.' },
   hyperspeed_acceleration: { name: 'Hyperspeed Acceleration', text: 'Haste rating increased by 240 for 12 sec. From your Hyperspeed Accelerators glove tinker.' },
   synapse_springs: { name: 'Synapse Springs', text: 'Your highest primary stat is increased by 480 for 10 sec. From your Synapse Springs glove tinker.' },
+  tentacle_of_the_old_ones: { name: 'Tentacle of the Old Ones', text: 'Gurthalak, Voice of the Deeps. A tentacle fights by your side, channelling Mind Flay at your target. The number is how many are out.' },
   hurricane: { name: 'Hurricane', text: 'Haste rating increased by 450 for 12 sec. Proc from your Hurricane weapon enchant.' },
   heartsong: { name: 'Heartsong', text: 'Spirit increased by 200 for 15 sec. Proc from your Heartsong weapon enchant.' },
   landslide: { name: 'Landslide', text: 'Attack power increased by 1000 for 12 sec. Proc from your Landslide weapon enchant.' },

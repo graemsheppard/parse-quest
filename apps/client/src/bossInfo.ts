@@ -17,6 +17,7 @@ export const BOSS_META: Record<string, BossMeta> = {
   halfus: { blurb: 'A twilight dragon warden, held together by his captive whelps.' },
   valiona: { blurb: 'Twilight drakes that trade the sky for the ground.' },
   'ascendant-council': { blurb: 'Four elemental ascendants who merge into one.' },
+  sinestra: { blurb: 'The consort of Deathwing, hiding in the heights of the Bastion. A cut above Cho’gall.' },
   chogall: { blurb: "The Twilight's Hammer prophet, wielding corruption itself." },
   bethtilac: { blurb: 'The queen of the spiders, atop her great web.' },
   rhyolith: { blurb: 'A volcano-sized lord of stone, steered by his feet.' },
@@ -31,8 +32,7 @@ export const BOSS_META: Record<string, BossMeta> = {
   hagara: { blurb: 'A storm and ice mage who traps the raid on shifting ground.' },
   ultraxion: { blurb: 'A twilight dragon who raises the stakes every minute.' },
   blackhorn: { blurb: 'An orc warmaster who boards a gunship.' },
-  spine: { blurb: 'Climb the dragon’s back and cut his armor away.' },
-  madness: { blurb: 'The Destroyer himself, at the end of the world.' },
+  deathwing: { blurb: 'The Destroyer himself: tear his armor off his back, then finish him at the end of the world.' },
   'training-dummy': { blurb: 'Never dies. A steady target for practising your rotation.' },
   'raid-boss': { blurb: 'A plain raid boss to test a rotation against.' },
 }
@@ -40,7 +40,7 @@ export const BOSS_META: Record<string, BossMeta> = {
 export const bossMeta = (id: string): BossMeta => BOSS_META[id] ?? { blurb: '' }
 
 /** Image file for a boss in public/bosses, named after the boss in camelCase (magmaw.jpg, ascendantCouncil.jpg, ...). */
-const WEBP_BOSSES = new Set(['maloriak', 'atramedes', 'chimaeron', 'conclave', 'alysrazor', 'ragnaros'])
+const WEBP_BOSSES = new Set(['maloriak', 'atramedes', 'chimaeron', 'conclave', 'alysrazor', 'ragnaros', 'zonozz', 'ultraxion', 'blackhorn', 'deathwing'])
 export const bossImage = (id: string) => {
   const name = id.replace(/-(\w)/g, (_, c: string) => c.toUpperCase())
   return `/bosses/${name}.${WEBP_BOSSES.has(name) ? 'webp' : 'jpg'}`

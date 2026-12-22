@@ -86,6 +86,9 @@ const DARKMOON_TEXT: Record<number, string> = {
   // trinkets whose effect the item data leaves out; the fight engine implements them by item id
   68972: 'Your melee critical strikes grant Titanic Power, allowing you to power this device. Titanic Power stacks up to 5 times and lasts 30 sec. Use: Consume all Titanic Power to increase your critical strike rating, haste rating, or mastery rating by 508 per Titanic Power accumulated, lasting 15 sec. The apparatus will always choose the highest of those three ratings. (2 Min Cooldown)',
   69113: 'Your melee critical strikes grant Titanic Power, allowing you to power this device. Titanic Power stacks up to 5 times and lasts 30 sec. Use: Consume all Titanic Power to increase your critical strike rating, haste rating, or mastery rating by 575 per Titanic Power accumulated, lasting 15 sec. The apparatus will always choose the highest of those three ratings. (2 Min Cooldown)',
+  78487: 'Your melee attacks have a chance to cause you to summon a Tentacle of the Old Ones to fight by your side for 12 sec. (Proc chance: 2%)',
+  77191: 'Your melee attacks have a chance to cause you to summon a Tentacle of the Old Ones to fight by your side for 12 sec. (Proc chance: 2%)',
+  78478: 'Your melee attacks have a chance to cause you to summon a Tentacle of the Old Ones to fight by your side for 12 sec. (Proc chance: 2%)',
   77982: 'Your melee attacks have a chance to trigger a whirlwind attack dealing 8029 to 12044 physical damage to all targets within 10 yards. (Proc chance: 15%, 27s cooldown)',
   77210: 'Your melee attacks have a chance to trigger a whirlwind attack dealing 9063 to 13594 physical damage to all targets within 10 yards. (Proc chance: 15%, 27s cooldown)',
   78002: 'Your melee attacks have a chance to trigger a whirlwind attack dealing 10230 to 15345 physical damage to all targets within 10 yards. (Proc chance: 15%, 27s cooldown)',
@@ -113,6 +116,9 @@ const MISSING_EFFECTS: Record<number, { name: string; durationMs?: number; stats
   77194: { name: 'Fury of the Beast', durationMs: 20000 },
   78473: { name: 'Fury of the Beast', durationMs: 20000 },
   77195: { name: 'Rathrak' },
+  78487: { name: 'Tentacle of the Old Ones', durationMs: 12000 },
+  77191: { name: 'Tentacle of the Old Ones', durationMs: 12000 },
+  78478: { name: 'Tentacle of the Old Ones', durationMs: 12000 },
   78475: { name: 'Rathrak' },
   78484: { name: 'Rathrak' },
 }

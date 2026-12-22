@@ -55,6 +55,8 @@ export const SOURCE_ICONS: Record<string, string> = {
   fiery_attack: 'spell_fire_fireball02',
   bone_link_fetish: 'inv_misc_coin_12',
   vial_of_shadows: 'inv_misc_gem_pearl_04',
+  mind_flay: 'spell_shadow_siphonmana',
+  tentacle_of_the_old_ones: 'inv_sword_2h_deathwingraiddw_d_01',
   cunning_of_the_cruel: 'spell_shadow_shadowbolt',
   rathrak: 'spell_nature_corrosivebreath',
   pyroblast_dot: 'spell_fire_fireball02',

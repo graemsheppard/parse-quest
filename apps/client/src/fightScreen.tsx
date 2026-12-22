@@ -128,7 +128,7 @@ export function FightScreen({ character, bossId: initialBossId, roomCode, onLeav
   useEffect(() => {
     api.abilities(character.class.toLowerCase()).then((list) => {
       setAbilities(new Map(list.map((a) => [a.id, a])))
-      preloadSounds(['auto_attack', ...list.map((a) => a.id)])
+      preloadSounds(['auto_attack', 'mind_flay', ...list.map((a) => a.id)])
     }, () => undefined)
     api.spellbook(character.class.toLowerCase(), character.race).then((list) => setSpells(new Map(withTrinkets(knownSpells(list, character), character).map((s) => [s.id, s]))), () => undefined)
   }, [character.class, character.race, character.gear.trinket1?.item?.id, character.gear.trinket2?.item?.id])

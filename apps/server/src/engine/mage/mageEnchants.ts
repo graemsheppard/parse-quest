@@ -26,6 +26,6 @@ const PROCS: EnchantProc[] = [
 
 /** The proc enchants on the weapon and cloak. */
 export function enchantProcsFor(gear: GearSet): EnchantProc[] {
-  const ids = [gear.mainHand?.enchantId, gear.offHand?.enchantId, gear.back?.enchantId]
+  const ids = [gear.mainHand?.enchantId, gear.offHand?.enchantId, gear.back?.enchantId, gear.back?.tinkerId]
   return PROCS.filter((p) => ids.includes(p.enchantId))
 }

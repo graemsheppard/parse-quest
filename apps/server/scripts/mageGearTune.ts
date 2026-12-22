@@ -1,6 +1,6 @@
 // Tunes the mage raiders' sets so DPS rises in a straight line with the recommended item level, then saves them to
 // src/data/generated/aiMageSets.json:  npx tsx scripts/mageGearTune.ts
-// Tunes Tier 11 by default; pass a raid id (firelands) for that raid. Same method as aiGearTune.ts: the line runs from the first boss's best set to the last boss's best set, and sets are
+// Tunes Tier 11 by default; pass a raid id (firelands, dragon-soul) for that raid. Same method as aiGearTune.ts: the line runs from the first boss's best set to the last boss's best set, and sets are
 // swapped item by item (keeping the average item level on target) until the simulated DPS lands within a percent of it.
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'

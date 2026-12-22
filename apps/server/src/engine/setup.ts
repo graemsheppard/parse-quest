@@ -17,6 +17,7 @@ import {
   type TalentAllocation,
   type WeaponType,
 } from '@parse-quest/shared'
+import { hasEnchantId } from '@parse-quest/shared'
 import { ITEMS_BY_ID } from '../data/catalog'
 import { resolveConsumables, type ResolvedConsumables } from '../data/consumables'
 import { equippedItems, hasCritMeta, setPieceCounts, sumGearStats } from '../data/gearStats'
@@ -195,11 +196,11 @@ export function computeSetup(
     hasMeta,
     sets: setPieceCounts(gear),
     trinkets,
-    landslide: gear.mainHand?.enchantId === 4099,
-    hurricane: gear.mainHand?.enchantId === 4083,
-    swordguard: gear.back?.enchantId === 4118,
-    synapseSprings: gear.hands?.enchantId === 4179,
-    hyperspeed: gear.hands?.enchantId === 3604,
+    landslide: hasEnchantId(gear.mainHand, 4099),
+    hurricane: hasEnchantId(gear.mainHand, 4083),
+    swordguard: hasEnchantId(gear.back, 4118),
+    synapseSprings: hasEnchantId(gear.hands, 4179),
+    hyperspeed: hasEnchantId(gear.hands, 3604),
     base: {
       strengthPre,
       agilityPre,

@@ -234,3 +234,10 @@ A class is not done when the rotation works. Every class must also have:
 4. **Every buff and debuff is shown**: any aura the engine adds (`gain()`, snapshot buffs) needs an icon in `auraIcons.ts` (or a spellbook/trinket icon) and a tooltip in `auraInfo.ts`. Casting a shout, stance, cooldown or consumable shows its buff too.
 5. **An audit pass**: list every aura id the engine produces and check icon + tooltip exist; list every equippable trinket, weapon and enchant for the class and check it does what its tooltip says.
 
+
+## Dragon Soul and Sinestra
+
+- Dragon Soul bosses come in four steps (394, 400, 406, 410 recommended item level): Morchok and Yor'sahj, Zon'ozz and Hagara, Ultraxion and Blackhorn, Deathwing. Deathwing's loot is the Spine and Madness pools combined (`importBossLoot.mjs` maps both to `deathwing`).
+- Sinestra closes Bastion of Twilight, tuned a little above Cho'gall (375 ilvl, 13.5M health, 11 min enrage). She was heroic-only, so her normal loot table is the heroic one. Her AI set is built untuned at her level; the other Tier 11 sets were not retuned.
+- AI sets for Dragon Soul were tuned with `aiGearTune.ts dragon-soul` and `mageGearTune.ts dragon-soul`.
+- Gurthalak, Voice of the Deeps: 2% on a melee hit summons a Tentacle of the Old Ones for 12 sec (up to 3 out), each channelling Mind Flay (3 ticks of 9881 / 11155 / 12591 shadow damage by version, rolled against the owner's spell hit and crit). The channel's `cast` event plays the `mind_flay` sound for the owner.

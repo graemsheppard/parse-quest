@@ -14,7 +14,7 @@ const BOSS_IDS = {
   'The Conclave of Wind': 'conclave', "Al'Akir": 'alakir',
   'Halfus Wyrmbreaker': 'halfus', 'Theralion and Valiona': 'valiona', 'Ascendant Council': 'ascendant-council', "Cho'gall": 'chogall',
   "Beth'tilac": 'bethtilac', 'Lord Rhyolith': 'rhyolith', Alysrazor: 'alysrazor', Shannox: 'shannox', 'Baleroc, the Gatekeeper': 'baleroc', 'Majordomo Staghelm': 'staghelm', Ragnaros: 'ragnaros',
-  Morchok: 'morchok', "Warlord Zon'ozz": 'zonozz', "Yor'sahj the Unsleeping": 'yorsahj', 'Hagara the Stormbinder': 'hagara', Ultraxion: 'ultraxion', 'Warmaster Blackhorn': 'blackhorn', 'Spine of Deathwing': 'spine', 'Madness of Deathwing': 'madness',
+  Morchok: 'morchok', "Warlord Zon'ozz": 'zonozz', "Yor'sahj the Unsleeping": 'yorsahj', 'Hagara the Stormbinder': 'hagara', Ultraxion: 'ultraxion', 'Warmaster Blackhorn': 'blackhorn', 'Spine of Deathwing': 'deathwing', 'Madness of Deathwing': 'deathwing', Sinestra: 'sinestra',
 }
 
 // wowsims difficulty ids: 1 and 5 are normal (Firelands / Dragon Soul, and the 25 player normal of the older raids), 2, 4 and 6 are heroic
@@ -71,6 +71,8 @@ for (const item of db.items) {
 const trashLists = Object.fromEntries(Object.entries(trash).map(([k, v]) => [k, [...v].sort((a, b) => a - b)]))
 const heroic = build(TABLES.heroic)
 const normal = build(TABLES.normal)
+// Sinestra only existed on heroic, so the normal table gives her the same loot
+if (!normal.bosses.sinestra && heroic.bosses.sinestra) normal.bosses.sinestra = heroic.bosses.sinestra
 const out = { ...heroic, normal, trash: trashLists, trashHeroic, items } // top level stays the heroic table
 writeFileSync(join(dirname(fileURLToPath(import.meta.url)), '..', 'src', 'data', 'generated', 'bossLoot.json'), JSON.stringify(out))
 console.log(`${Object.values(trashLists).flat().length} trash items, ${Object.keys(trashHeroic).length} with a heroic version`)

@@ -48,6 +48,9 @@ const TIER_SLOT: Record<string, ItemSlot> = {
   zonozz: 'hands', yorsahj: 'legs', hagara: 'shoulder', ultraxion: 'chest', blackhorn: 'head',
 }
 
+/** The chance that the main drop of a boss that has a tier piece is that piece. */
+export const TIER_CHANCE = 0.4
+
 /** The Essence of the Forlorn's own item id; it is never put in a stash, only what it is traded for. */
 export const ESSENCE_ID = 66998
 
@@ -89,7 +92,10 @@ export function rollLoot(bossId: string, stash: StashStore, rand: () => number =
   const levels = [...new Set(versions.map((i) => i.itemLevel))].sort((x, y) => x - y)
   const wanted = heroic ? levels[levels.length - 1] : levels[levels.length >= 3 ? 1 : 0]
   const tier = versions.filter((i) => i.itemLevel === wanted).map((i) => i.id)
-  const first = pick([...own, ...tier].filter((id) => !owned(id)), rand)
+  // tier pieces are favoured: on a boss that drops one, the main drop is the tier piece this often (when not already owned),
+  // instead of it being just one more entry in the boss's list
+  const freshTier = tier.filter((id) => !owned(id))
+  const first = freshTier.length > 0 && rand() < TIER_CHANCE ? pick(freshTier, rand) : pick([...own, ...tier].filter((id) => !owned(id)), rand)
 
   const trash = (LOOT.trash[raid.id] ?? []).map((id) => (heroic ? LOOT.trashHeroic[id] ?? id : id))
   const wide = [...(table.bosses[bossId] ?? []), ...(table.shared[raid.id] ?? []), ...trash]

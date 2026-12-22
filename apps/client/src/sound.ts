@@ -9,27 +9,63 @@ import { SOUND_URLS } from './soundSources'
 const EXTENSIONS = ['ogg', 'mp3', 'wav']
 const camel = (id: string) => id.replace(/_(\w)/g, (_, c: string) => c.toUpperCase())
 
-type Slot = { ready: HTMLAudioElement[] }
-const files = new Map<string, Slot>()
+/** The files an ability can play, by URL. Abilities that share a file share one loaded copy of it. */
+const candidates = new Map<string, string[]>()
+const loaded = new Map<string, HTMLAudioElement[]>()
+const loading = new Set<string>()
+
+/** Load one file. A failed load is retried a few times, so one dropped request does not silence an ability for good. */
+function loadFile(url: string, onGiveUp?: () => void, attempt = 0): void {
+  if (attempt === 0) {
+    if (loading.has(url)) return
+    loading.add(url)
+  }
+  const audio = new Audio(url)
+  audio.preload = 'auto'
+  let done = false
+  const ready = () => {
+    if (done) return
+    done = true
+    loaded.set(url, [...(loaded.get(url) ?? []), audio])
+  }
+  audio.addEventListener('canplaythrough', ready, { once: true })
+  audio.addEventListener('canplay', ready, { once: true })
+  audio.addEventListener(
+    'error',
+    () => {
+      if (done) return
+      if (onGiveUp && attempt === 0) return onGiveUp()
+      console.warn(`Sound file would not load (try ${attempt + 1}): ${url}`)
+      if (attempt < 3) window.setTimeout(() => loadFile(url, undefined, attempt + 1), 1500 * (attempt + 1))
+    },
+    { once: true },
+  )
+}
+
+const readyFor = (abilityId: string): HTMLAudioElement[] => (candidates.get(abilityId) ?? []).flatMap((url) => loaded.get(url) ?? [])
 
 /** Load every sound file for each ability up front, so the first cast already knows whether it has one. */
 export function preloadSounds(abilityIds: string[]): void {
   for (const id of abilityIds) {
-    if (files.has(id)) continue
-    const slot: Slot = { ready: [] }
-    files.set(id, slot)
+    if (candidates.has(id)) continue
     const listed = SOUND_URLS[id]
     const urls = listed ? (Array.isArray(listed) ? listed : [listed]) : []
-    const load = (url: string, onFail?: () => void) => {
-      const audio = new Audio(url)
-      audio.preload = 'auto'
-      audio.addEventListener('canplaythrough', () => slot.ready.push(audio), { once: true })
-      audio.addEventListener('error', () => onFail?.(), { once: true })
-    }
-    if (urls.length) urls.forEach((url) => load(url))
-    else {
+    if (urls.length) {
+      candidates.set(id, urls)
+      urls.forEach((url) => loadFile(url))
+    } else {
+      // no listed file: look for public/sounds/<camelCaseId>.<ogg|mp3|wav>
+      const found: string[] = []
+      candidates.set(id, found)
       const tryNext = (index: number) => {
-        if (index < EXTENSIONS.length) load(`/sounds/${camel(id)}.${EXTENSIONS[index]}`, () => tryNext(index + 1))
+        if (index >= EXTENSIONS.length) return
+        const url = `/sounds/${camel(id)}.${EXTENSIONS[index]}`
+        found.push(url)
+        loading.delete(url)
+        loadFile(url, () => {
+          found.splice(found.indexOf(url), 1)
+          tryNext(index + 1)
+        })
       }
       tryNext(0)
     }
@@ -164,8 +200,8 @@ export function setVolume(value: number): void {
 export function playAbilitySound(abilityId: string, base = 0.6): void {
   const volume = base * master
   if (muted || volume <= 0) return
-  const ready = files.get(abilityId)?.ready
-  if (ready?.length) {
+  const ready = readyFor(abilityId)
+  if (ready.length) {
     const source = ready[Math.floor(Math.random() * ready.length)]
     // Reuse the loaded element when it is free (no re-download, no delay); clone it only for overlapping casts.
     const sound = source.paused || source.ended ? source : (source.cloneNode() as HTMLAudioElement)
@@ -177,8 +213,16 @@ export function playAbilitySound(abilityId: string, base = 0.6): void {
     })
     return
   }
+  // Nothing has finished loading yet: try the listed file directly before settling for the synthesized stand-in.
+  const direct = candidates.get(abilityId)?.[0]
+  if (direct) {
+    const sound = new Audio(direct)
+    sound.volume = volume
+    void sound.play().catch(() => synth(abilityId, volume))
+    return
+  }
   synth(abilityId, volume)
 }
 
 /** How many sound files are loaded for an ability (0 means the synthesized stand-in plays). */
-export const loadedSoundCount = (abilityId: string): number => files.get(abilityId)?.ready.length ?? 0
+export const loadedSoundCount = (abilityId: string): number => readyFor(abilityId).length

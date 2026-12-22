@@ -17,6 +17,7 @@ import bossLootJson from './generated/bossLoot.json'
 import enchantsJson from './generated/enchants.json'
 import gearPresetsJson from './generated/gearPresets.json'
 import gemsJson from './generated/gems.json'
+import effectMetaJson from './generated/itemEffectMeta.json'
 import itemsJson from './generated/items.json'
 import randomSuffixesJson from './generated/randomSuffixes.json'
 import reforgesJson from './generated/reforges.json'
@@ -61,6 +62,9 @@ interface RawItem {
     stats: PartialStats
     proc?: { chance?: number; icdMs?: number; ppm?: number }
     onUse?: { cooldownMs: number }
+    trigger?: 'melee' | 'ranged' | 'spell' | 'periodic' | 'heal' | 'defensive' | 'any'
+    onCrit?: boolean
+    maxStacks?: number
   }
 }
 
@@ -79,7 +83,42 @@ const DARKMOON_TEXT: Record<number, string> = {
   62049: 'Chance to strike your enemies for 5250 to 8750 Nature damage when dealing damage with melee or ranged attacks.',
   62050: 'Your healing spells have a chance to increase your Spirit by 80 for 20 sec. This effect can stack up to 5 times. (2s cooldown)',
   62051: 'Chance to strike your enemies for 5250 to 8750 Nature damage when dealing damage with melee or ranged attacks.',
+  // trinkets whose effect the item data leaves out; the fight engine implements them by item id
+  68972: 'Your melee critical strikes grant Titanic Power, allowing you to power this device. Titanic Power stacks up to 5 times and lasts 30 sec. Use: Consume all Titanic Power to increase your critical strike rating, haste rating, or mastery rating by 508 per Titanic Power accumulated, lasting 15 sec. The apparatus will always choose the highest of those three ratings. (2 Min Cooldown)',
+  69113: 'Your melee critical strikes grant Titanic Power, allowing you to power this device. Titanic Power stacks up to 5 times and lasts 30 sec. Use: Consume all Titanic Power to increase your critical strike rating, haste rating, or mastery rating by 575 per Titanic Power accumulated, lasting 15 sec. The apparatus will always choose the highest of those three ratings. (2 Min Cooldown)',
+  77982: 'Your melee attacks have a chance to trigger a whirlwind attack dealing 8029 to 12044 physical damage to all targets within 10 yards. (Proc chance: 15%, 27s cooldown)',
+  77210: 'Your melee attacks have a chance to trigger a whirlwind attack dealing 9063 to 13594 physical damage to all targets within 10 yards. (Proc chance: 15%, 27s cooldown)',
+  78002: 'Your melee attacks have a chance to trigger a whirlwind attack dealing 10230 to 15345 physical damage to all targets within 10 yards. (Proc chance: 15%, 27s cooldown)',
 }
+
+/** Effects the item data does not carry. They only mark the item as active; what they do is coded in the fight engine. */
+const MISSING_EFFECTS: Record<number, { name: string; durationMs?: number; stats?: PartialStats; onUse?: { cooldownMs: number } }> = {
+  62049: { name: 'Hurricane' },
+  62051: { name: 'Hurricane' },
+  68972: { name: 'Blessing of the Shaper', durationMs: 15000, onUse: { cooldownMs: 120000 } },
+  69113: { name: 'Blessing of the Shaper', durationMs: 15000, onUse: { cooldownMs: 120000 } },
+  77982: { name: 'Bone-Link Fetish' },
+  77210: { name: 'Bone-Link Fetish' },
+  78002: { name: 'Bone-Link Fetish' },
+  68994: { name: 'Matrix Restabilizer', durationMs: 30000 },
+  69150: { name: 'Matrix Restabilizer', durationMs: 30000 },
+  77207: { name: 'Vial of Shadows' },
+  77999: { name: 'Vial of Shadows' },
+  77208: { name: 'Cunning of the Cruel' },
+  77980: { name: 'Cunning of the Cruel' },
+  78000: { name: 'Cunning of the Cruel' },
+  59514: { name: "Heart's Revelation", onUse: { cooldownMs: 120000 } },
+  65110: { name: "Heart's Revelation", onUse: { cooldownMs: 120000 } },
+  70142: { name: 'Moonwell Chalice', durationMs: 20000, stats: { masteryRating: 1700 }, onUse: { cooldownMs: 120000 } },
+  77194: { name: 'Fury of the Beast', durationMs: 20000 },
+  78473: { name: 'Fury of the Beast', durationMs: 20000 },
+  77195: { name: 'Rathrak' },
+  78475: { name: 'Rathrak' },
+  78484: { name: 'Rathrak' },
+}
+
+/** When each effect fires, from the Wowhead tooltips (scripts/fetchItemEffects.mjs). */
+const EFFECT_META = effectMetaJson as unknown as Record<string, { trigger?: 'melee' | 'ranged' | 'spell' | 'periodic' | 'heal' | 'defensive' | 'any'; onCrit?: boolean; maxStacks?: number }>
 
 export const ITEMS: CatalogItem[] = (itemsJson as RawItem[]).map((raw) => ({
   id: raw.id,
@@ -103,13 +142,15 @@ export const ITEMS: CatalogItem[] = (itemsJson as RawItem[]).map((raw) => ({
   randomSuffixIds: raw.randomSuffixes ?? [],
   heroic: HEROIC_IDS.has(raw.id) || undefined,
   requiredProfession: raw.slot === 'head' && /Killshades|Goggles/.test(raw.name) ? ('engineering' as const) : undefined,
-  effect: (raw.effect ?? (raw.id === 62049 || raw.id === 62051 ? { name: 'Hurricane', stats: {} } : undefined)) && {
-    name: raw.effect?.name ?? 'Hurricane',
-    durationMs: raw.effect?.durationMs,
-    stats: raw.effect?.stats ?? {},
+  effect: (raw.effect ?? MISSING_EFFECTS[raw.id]) && {
+    name: raw.effect?.name ?? MISSING_EFFECTS[raw.id]?.name ?? 'Hurricane',
+    durationMs: raw.effect?.durationMs ?? MISSING_EFFECTS[raw.id]?.durationMs,
+    stats: raw.effect?.stats ?? MISSING_EFFECTS[raw.id]?.stats ?? {},
     proc: raw.effect?.proc,
-    onUse: raw.effect?.onUse,
+    onUse: raw.effect?.onUse ?? MISSING_EFFECTS[raw.id]?.onUse,
     description: DARKMOON_TEXT[raw.id],
+    // a trinket's Use effect has no trigger: only the Equip proc does
+    ...(raw.effect?.proc || !raw.effect ? EFFECT_META[raw.id] : { maxStacks: undefined }),
   },
 }))
 

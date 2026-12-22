@@ -1,5 +1,6 @@
 export const ABILITY_IDS = [
   'synapse_springs',
+  'hyperspeed_accelerators',
   'trinket1',
   'trinket2',
   'rend',
@@ -74,6 +75,9 @@ export type AbilityId = (typeof ABILITY_IDS)[number]
 
 export const BUFF_IDS = [
   'synapse_springs',
+  'hyperspeed_acceleration',
+  'swordguard_embroidery',
+  'hurricane',
   'deadly_calm',
   'recklessness',
   'inner_rage',
@@ -97,6 +101,8 @@ export const BUFF_IDS = [
   'landslide',
   'burning_rage',
   'rage_of_the_ages',
+  'matrix_restabilizer',
+  'fury_of_the_beast',
   'volatile_outrage',
   'sweeping_strikes',
   'bladestorm',
@@ -120,6 +126,7 @@ export const BUFF_IDS = [
   'disarm',
   'taunt',
   'commanding_shout',
+  'battle_shout',
   'every_man_for_himself',
   'stoneform',
   'escape_artist',
@@ -143,19 +150,20 @@ export const BUFF_IDS = [
 
 export type BuffId = (typeof BUFF_IDS)[number]
 
-export type DamageSource = AbilityId | 'auto_attack' | 'strikes_of_opportunity' | 'deep_wounds' | 'fiery_attack' | 'bone_link_fetish' | 'pyroblast_dot' | 'living_bomb_dot' | 'living_bomb_explosion' | 'combustion_dot' | 'ignite' | 'flame_orb_tick' | 'flame_orb_explosion' | 'mirror_image_hit' | 'avalanche' | 'darkmoon_hurricane' | 'darkmoon_volcano'
+export type DamageSource = AbilityId | 'auto_attack' | 'strikes_of_opportunity' | 'deep_wounds' | 'fiery_attack' | 'bone_link_fetish' | 'pyroblast_dot' | 'living_bomb_dot' | 'living_bomb_explosion' | 'combustion_dot' | 'ignite' | 'flame_orb_tick' | 'flame_orb_explosion' | 'mirror_image_hit' | 'avalanche' | 'darkmoon_hurricane' | 'darkmoon_volcano' | 'vial_of_shadows' | 'cunning_of_the_cruel' | 'rathrak'
 
-export type DamageSchool = 'physical' | 'bleed' | 'fire' | 'nature'
+export type DamageSchool = 'physical' | 'bleed' | 'fire' | 'nature' | 'shadow'
 
 const MAGE_SOURCES = new Set<string>(['fireball', 'pyroblast', 'scorch', 'fire_blast', 'living_bomb', 'combustion', 'flame_orb', 'pyroblast_dot', 'living_bomb_dot', 'living_bomb_explosion', 'combustion_dot', 'ignite', 'flame_orb_tick', 'flame_orb_explosion', 'mirror_image', 'mirror_image_hit'])
 
 /** Weapon enchant that hits for nature damage. */
-const NATURE_SOURCES = new Set<string>(['avalanche', 'darkmoon_hurricane'])
+const NATURE_SOURCES = new Set<string>(['avalanche', 'darkmoon_hurricane', 'rathrak'])
 
 /** Which kind of damage a source deals, for meters. */
 export function damageSchool(source: DamageSource): DamageSchool {
   if (source === 'rend' || source === 'deep_wounds') return 'bleed'
   if (source === 'fiery_attack' || source === 'rocket_barrage') return 'fire'
+  if (source === 'cunning_of_the_cruel') return 'shadow'
   if (NATURE_SOURCES.has(source)) return 'nature'
   if (MAGE_SOURCES.has(source) || source === 'darkmoon_volcano') return 'fire'
   return 'physical'

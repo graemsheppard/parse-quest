@@ -381,7 +381,7 @@ export function FightScreen({ character, bossId: initialBossId, roomCode, onLeav
   // a trinket's buff takes the trinket's own icon
   const trinketAuraIcons = useMemo(() => {
     const icons = new Map<string, string>()
-    for (const slot of ['trinket1', 'trinket2'] as const) {
+    for (const slot of ['trinket1', 'trinket2', 'mainHand'] as const) {
       const item = character.gear[slot]?.item
       if (item?.effect && item.icon) icons.set(item.effect.name.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, ''), item.icon)
     }
@@ -390,7 +390,7 @@ export function FightScreen({ character, bossId: initialBossId, roomCode, onLeav
   // a trinket's proc says what it gives
   const trinketAuraTips = useMemo(() => {
     const tips = new Map<string, { name: string; text: string }>()
-    for (const slot of ['trinket1', 'trinket2'] as const) {
+    for (const slot of ['trinket1', 'trinket2', 'mainHand'] as const) {
       const effect = character.gear[slot]?.item.effect
       if (!effect) continue
       const secs = effect.durationMs ? ` for ${Math.round(effect.durationMs / 1000)} sec` : ''

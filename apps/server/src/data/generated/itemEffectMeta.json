@@ -1,0 +1,578 @@
+{
+ "55237": {
+  "trigger": "melee"
+ },
+ "55266": {
+  "trigger": "melee"
+ },
+ "55787": {
+  "trigger": "spell"
+ },
+ "55795": {
+  "trigger": "melee"
+ },
+ "55810": {
+  "trigger": "spell"
+ },
+ "55816": {
+  "trigger": "defensive"
+ },
+ "55819": {
+  "trigger": "heal",
+  "onCrit": true
+ },
+ "55854": {
+  "trigger": "heal"
+ },
+ "55868": {
+  "trigger": "melee"
+ },
+ "55874": {
+  "trigger": "melee",
+  "maxStacks": 10
+ },
+ "55879": {
+  "trigger": "spell"
+ },
+ "55889": {
+  "trigger": "spell"
+ },
+ "55995": {
+  "trigger": "heal"
+ },
+ "56100": {
+  "trigger": "melee",
+  "onCrit": true
+ },
+ "56102": {
+  "trigger": "melee",
+  "onCrit": true
+ },
+ "56121": {
+  "trigger": "defensive"
+ },
+ "56138": {
+  "trigger": "spell",
+  "maxStacks": 20
+ },
+ "56280": {
+  "trigger": "melee"
+ },
+ "56295": {
+  "trigger": "melee"
+ },
+ "56320": {
+  "trigger": "spell"
+ },
+ "56328": {
+  "trigger": "melee"
+ },
+ "56339": {
+  "trigger": "spell"
+ },
+ "56347": {
+  "trigger": "defensive"
+ },
+ "56351": {
+  "trigger": "heal",
+  "onCrit": true
+ },
+ "56377": {
+  "trigger": "heal"
+ },
+ "56393": {
+  "trigger": "melee"
+ },
+ "56394": {
+  "trigger": "melee",
+  "maxStacks": 10
+ },
+ "56400": {
+  "trigger": "spell"
+ },
+ "56407": {
+  "trigger": "spell"
+ },
+ "56414": {
+  "trigger": "heal"
+ },
+ "56427": {
+  "trigger": "melee",
+  "onCrit": true
+ },
+ "56431": {
+  "trigger": "melee",
+  "onCrit": true
+ },
+ "56449": {
+  "trigger": "defensive"
+ },
+ "56462": {
+  "trigger": "spell",
+  "maxStacks": 20
+ },
+ "58180": {
+  "trigger": "melee",
+  "maxStacks": 10
+ },
+ "58181": {
+  "trigger": "melee",
+  "maxStacks": 10
+ },
+ "58182": {
+  "trigger": "defensive"
+ },
+ "58483": {
+  "trigger": "heal"
+ },
+ "59224": {
+  "trigger": "melee"
+ },
+ "59326": {
+  "trigger": "spell"
+ },
+ "59332": {
+  "trigger": "defensive"
+ },
+ "59354": {
+  "trigger": "heal",
+  "maxStacks": 5
+ },
+ "59441": {
+  "trigger": "melee"
+ },
+ "59461": {
+  "trigger": "melee"
+ },
+ "59473": {
+  "trigger": "melee"
+ },
+ "59500": {
+  "trigger": "heal"
+ },
+ "59506": {
+  "trigger": "melee"
+ },
+ "59514": {
+  "trigger": "spell",
+  "maxStacks": 5
+ },
+ "59519": {
+  "trigger": "spell"
+ },
+ "59520": {
+  "trigger": "melee"
+ },
+ "60233": {
+  "trigger": "spell"
+ },
+ "61045": {
+  "trigger": "any"
+ },
+ "61046": {
+  "trigger": "any"
+ },
+ "61047": {
+  "trigger": "any"
+ },
+ "62047": {
+  "trigger": "spell"
+ },
+ "62049": {
+  "trigger": "melee"
+ },
+ "62050": {
+  "trigger": "heal",
+  "maxStacks": 5
+ },
+ "62051": {
+  "trigger": "melee"
+ },
+ "62465": {
+  "trigger": "spell"
+ },
+ "62467": {
+  "trigger": "heal"
+ },
+ "62470": {
+  "trigger": "spell"
+ },
+ "62472": {
+  "trigger": "heal"
+ },
+ "64645": {
+  "trigger": "spell"
+ },
+ "64761": {
+  "trigger": "any"
+ },
+ "64762": {
+  "trigger": "any"
+ },
+ "64763": {
+  "trigger": "any"
+ },
+ "65026": {
+  "trigger": "melee"
+ },
+ "65029": {
+  "trigger": "heal",
+  "maxStacks": 5
+ },
+ "65048": {
+  "trigger": "defensive"
+ },
+ "65053": {
+  "trigger": "spell"
+ },
+ "65072": {
+  "trigger": "melee"
+ },
+ "65105": {
+  "trigger": "spell"
+ },
+ "65110": {
+  "trigger": "spell",
+  "maxStacks": 5
+ },
+ "65118": {
+  "trigger": "melee"
+ },
+ "65124": {
+  "trigger": "heal"
+ },
+ "65140": {
+  "trigger": "melee"
+ },
+ "66969": {
+  "trigger": "melee"
+ },
+ "68775": {
+  "trigger": "heal"
+ },
+ "68776": {
+  "trigger": "heal"
+ },
+ "68777": {
+  "trigger": "heal"
+ },
+ "68915": {
+  "trigger": "heal"
+ },
+ "68925": {
+  "trigger": "spell",
+  "onCrit": true
+ },
+ "68927": {
+  "trigger": "melee"
+ },
+ "68972": {
+  "trigger": "melee",
+  "onCrit": true,
+  "maxStacks": 5
+ },
+ "68981": {
+  "trigger": "defensive"
+ },
+ "68982": {
+  "trigger": "periodic",
+  "maxStacks": 10
+ },
+ "68983": {
+  "trigger": "heal"
+ },
+ "68994": {
+  "trigger": "melee"
+ },
+ "68995": {
+  "trigger": "melee",
+  "onCrit": true,
+  "maxStacks": 5
+ },
+ "69109": {
+  "trigger": "heal"
+ },
+ "69110": {
+  "trigger": "spell",
+  "onCrit": true
+ },
+ "69112": {
+  "trigger": "melee"
+ },
+ "69113": {
+  "trigger": "melee",
+  "onCrit": true,
+  "maxStacks": 5
+ },
+ "69138": {
+  "trigger": "defensive"
+ },
+ "69139": {
+  "trigger": "periodic",
+  "maxStacks": 10
+ },
+ "69149": {
+  "trigger": "heal"
+ },
+ "69150": {
+  "trigger": "melee"
+ },
+ "69167": {
+  "trigger": "melee",
+  "onCrit": true,
+  "maxStacks": 5
+ },
+ "70141": {
+  "trigger": "any"
+ },
+ "70144": {
+  "trigger": "melee"
+ },
+ "70402": {
+  "trigger": "any"
+ },
+ "70403": {
+  "trigger": "any"
+ },
+ "70404": {
+  "trigger": "any"
+ },
+ "70577": {
+  "trigger": "any"
+ },
+ "70578": {
+  "trigger": "any"
+ },
+ "70579": {
+  "trigger": "any"
+ },
+ "72309": {
+  "trigger": "any"
+ },
+ "72449": {
+  "trigger": "any"
+ },
+ "72455": {
+  "trigger": "any"
+ },
+ "72897": {
+  "trigger": "melee"
+ },
+ "72898": {
+  "trigger": "spell"
+ },
+ "72899": {
+  "trigger": "melee"
+ },
+ "72900": {
+  "trigger": "melee"
+ },
+ "72901": {
+  "trigger": "melee"
+ },
+ "73491": {
+  "trigger": "any"
+ },
+ "73497": {
+  "trigger": "any"
+ },
+ "73643": {
+  "trigger": "any"
+ },
+ "74035": {
+  "trigger": "melee"
+ },
+ "77188": {
+  "trigger": "melee"
+ },
+ "77190": {
+  "trigger": "spell"
+ },
+ "77191": {
+  "trigger": "melee"
+ },
+ "77193": {
+  "trigger": "melee"
+ },
+ "77194": {
+  "trigger": "melee",
+  "maxStacks": 10
+ },
+ "77195": {
+  "trigger": "spell"
+ },
+ "77196": {
+  "trigger": "heal"
+ },
+ "77197": {
+  "trigger": "melee",
+  "maxStacks": 10
+ },
+ "77198": {
+  "trigger": "spell",
+  "maxStacks": 10
+ },
+ "77199": {
+  "trigger": "heal",
+  "maxStacks": 10
+ },
+ "77200": {
+  "trigger": "melee",
+  "maxStacks": 10
+ },
+ "77201": {
+  "trigger": "melee",
+  "maxStacks": 10
+ },
+ "77202": {
+  "trigger": "any"
+ },
+ "77203": {
+  "trigger": "any"
+ },
+ "77204": {
+  "trigger": "heal"
+ },
+ "77205": {
+  "trigger": "any"
+ },
+ "77206": {
+  "trigger": "any"
+ },
+ "77207": {
+  "trigger": "melee"
+ },
+ "77208": {
+  "trigger": "spell"
+ },
+ "77209": {
+  "trigger": "heal"
+ },
+ "77210": {
+  "trigger": "melee"
+ },
+ "77211": {
+  "trigger": "melee"
+ },
+ "77970": {
+  "trigger": "any"
+ },
+ "77971": {
+  "trigger": "any"
+ },
+ "77972": {
+  "trigger": "any"
+ },
+ "77975": {
+  "trigger": "spell",
+  "maxStacks": 10
+ },
+ "77977": {
+  "trigger": "melee",
+  "maxStacks": 10
+ },
+ "77978": {
+  "trigger": "melee",
+  "maxStacks": 10
+ },
+ "77980": {
+  "trigger": "spell"
+ },
+ "77982": {
+  "trigger": "melee"
+ },
+ "77983": {
+  "trigger": "melee"
+ },
+ "77989": {
+  "trigger": "heal"
+ },
+ "77990": {
+  "trigger": "any"
+ },
+ "77991": {
+  "trigger": "any"
+ },
+ "77992": {
+  "trigger": "any"
+ },
+ "77993": {
+  "trigger": "any"
+ },
+ "77994": {
+  "trigger": "melee",
+  "maxStacks": 10
+ },
+ "77995": {
+  "trigger": "spell",
+  "maxStacks": 10
+ },
+ "77996": {
+  "trigger": "heal",
+  "maxStacks": 10
+ },
+ "77997": {
+  "trigger": "melee",
+  "maxStacks": 10
+ },
+ "77998": {
+  "trigger": "melee",
+  "maxStacks": 10
+ },
+ "77999": {
+  "trigger": "melee"
+ },
+ "78000": {
+  "trigger": "spell"
+ },
+ "78001": {
+  "trigger": "heal"
+ },
+ "78002": {
+  "trigger": "melee"
+ },
+ "78003": {
+  "trigger": "melee"
+ },
+ "78359": {
+  "trigger": "ranged"
+ },
+ "78471": {
+  "trigger": "ranged"
+ },
+ "78472": {
+  "trigger": "melee"
+ },
+ "78473": {
+  "trigger": "melee",
+  "maxStacks": 10
+ },
+ "78475": {
+  "trigger": "spell"
+ },
+ "78476": {
+  "trigger": "heal"
+ },
+ "78477": {
+  "trigger": "spell"
+ },
+ "78478": {
+  "trigger": "melee"
+ },
+ "78479": {
+  "trigger": "melee"
+ },
+ "78486": {
+  "trigger": "spell"
+ },
+ "232012": {
+  "trigger": "melee",
+  "onCrit": true
+ },
+ "232013": {
+  "trigger": "spell"
+ },
+ "232014": {
+  "trigger": "heal"
+ }
+}

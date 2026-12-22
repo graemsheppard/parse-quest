@@ -57,11 +57,16 @@ const SOURCE_OF: Record<MageSpellId, DamageSource> = {
   mirrorImageHit: 'mirror_image_hit',
   avalanche: 'avalanche',
   darkmoonVolcano: 'darkmoon_volcano',
+  cunningOfTheCruel: 'cunning_of_the_cruel',
+  rathrak: 'rathrak',
 }
 
-export const MAGE_ABILITY_IDS: AbilityId[] = ['fireball', 'pyroblast', 'scorch', 'fire_blast', 'living_bomb', 'combustion', 'flame_orb', 'mirror_image', 'molten_armor', 'mage_armor', 'mana_gem', 'berserking', 'potion']
+export const MAGE_ABILITY_IDS: AbilityId[] = ['fireball', 'pyroblast', 'scorch', 'fire_blast', 'living_bomb', 'combustion', 'flame_orb', 'mirror_image', 'molten_armor', 'mage_armor', 'mana_gem', 'berserking', 'potion', 'trinket1', 'trinket2', 'synapse_springs', 'hyperspeed_accelerators']
 
 /** Abilities that start before the pull (Pyroblast and Fireball only if they will land after it). */
+
+/** Cast without using the global cooldown. */
+const OFF_GCD = new Set<AbilityId>(['mana_gem', 'berserking', 'potion', 'combustion', 'trinket1', 'trinket2', 'synapse_springs', 'hyperspeed_accelerators'])
 
 const COOLDOWNS_MS: Partial<Record<AbilityId, number>> = { fire_blast: 8000, combustion: 120000, flame_orb: 60000, mirror_image: 180000, mana_gem: 120000, berserking: 180000 }
 
@@ -134,8 +139,18 @@ export class MageActor {
       case 'mana_gem':
         if (sim.gemsLeft <= 0) return 'unusable'
         break
+      case 'synapse_springs':
+        if (!this.setup.synapseSprings) return 'unusable'
+        break
+      case 'hyperspeed_accelerators':
+        if (!this.setup.hyperspeed) return 'unusable'
+        break
       case 'berserking':
         if (this.setup.race !== 'troll') return 'unusable'
+        break
+      case 'trinket1':
+      case 'trinket2':
+        if (!this.setup.trinkets.find((t) => t.slot === id)?.effect.onUse) return 'unusable'
         break
       case 'potion':
         if (!this.host.engaged()) {
@@ -169,8 +184,18 @@ export class MageActor {
       case 'berserking':
         readyAt = sim.cooldowns.berserking
         break
+      case 'synapse_springs':
+        readyAt = sim.cooldowns.synapse!
+        break
+      case 'hyperspeed_accelerators':
+        readyAt = sim.cooldowns.hyperspeed!
+        break
       case 'potion':
         readyAt = this.potionReadyAt
+        break
+      case 'trinket1':
+      case 'trinket2':
+        readyAt = Math.max(sim.cooldowns[id] ?? -Infinity, sim.cooldowns.trinketShared ?? -Infinity)
         break
     }
     return Math.max(0, (readyAt - now) * 1000)
@@ -191,7 +216,7 @@ export class MageActor {
     if (this.host.finished) return { ok: false, reason: 'finished' }
     const bad = this.unusable(id)
     if (bad) return { ok: false, reason: bad }
-    const onGcd = id !== 'mana_gem' && id !== 'berserking' && id !== 'potion' && id !== 'combustion'
+    const onGcd = !OFF_GCD.has(id)
     const busy = (sim.busyUntil - sim.t) * 1000
     if (busy > 0) return { ok: false, reason: 'casting', retryInMs: busy }
     const gcd = (sim.gcdEnd - sim.t) * 1000
@@ -206,7 +231,7 @@ export class MageActor {
     if (this.host.finished || this.unusable(id)) return false
     const sim = this.sim
     if ((sim.busyUntil - sim.t) * 1000 > SPELL_QUEUE_MS) return false
-    const onGcd = id !== 'mana_gem' && id !== 'berserking' && id !== 'potion' && id !== 'combustion'
+    const onGcd = !OFF_GCD.has(id)
     if (onGcd && (sim.gcdEnd - sim.t) * 1000 > SPELL_QUEUE_MS) return false
     if (this.cooldownRemaining(id) > SPELL_QUEUE_MS) return false
     return sim.mana >= this.costOf(id)
@@ -262,6 +287,18 @@ export class MageActor {
       case 'berserking':
         sim.useBerserking()
         break
+      case 'synapse_springs':
+        sim.useTinker('synapse')
+        break
+      case 'hyperspeed_accelerators':
+        sim.useTinker('hyperspeed')
+        break
+      case 'trinket1':
+      case 'trinket2': {
+        const trinket = this.setup.trinkets.find((t) => t.slot === id)
+        if (trinket) sim.useTrinket(trinket)
+        break
+      }
       case 'potion': {
         const pre = !this.host.engaged()
         const potion = pre ? (this.setup.consumables.prepot ?? this.setup.consumables.potion) : this.setup.consumables.potion
@@ -349,7 +386,7 @@ export class MageActor {
     add('berserking', sim.berserkingUntil)
     add('mirror_image', sim.mirrorImageUntil)
     add('potion', sim.potionUntil)
-    for (const b of sim.procBuffs) add(b.name.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, ''), b.until)
+    for (const b of sim.procBuffs) add(b.name.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, ''), b.until, b.stacks ?? 1)
     if (sim.stolenStacks > 0) add('stolen_time', sim.stolenUntil, sim.stolenStacks)
     const dot = (id: string, d: { endsAt: number } | null | undefined) => d && add(id, d.endsAt)
     if (sim.lb.length) buffs.push({ id: 'living_bomb', remainingMs: Math.max(...sim.lb.map((d) => d.endsAt - now)) * 1000, stacks: sim.lb.length })
@@ -396,6 +433,10 @@ const INFO: { id: AbilityId; name: string; description: string; cast: number; co
   { id: 'mage_armor', name: 'Mage Armor', description: 'Restores mana every 5s instead of the crit bonus. Swap to it when mana runs low.', cast: 0 },
   { id: 'mana_gem', name: 'Mana Gem', description: 'Restores about 12,000 mana. Three gems, 2 min cooldown.', cast: 0, cooldown: 120000, gcd: false },
   { id: 'berserking', name: 'Berserking', description: 'Troll racial: 20% haste for 10s.', cast: 0, cooldown: 180000, gcd: false },
+  { id: 'synapse_springs', name: 'Synapse Springs', description: 'Glove tinker (Engineering): +480 Intellect for 10s. 1 minute cooldown.', cast: 0, cooldown: 60000, gcd: false },
+  { id: 'hyperspeed_accelerators', name: 'Hyperspeed Accelerators', description: 'Glove tinker (Engineering): +240 haste rating for 12s. 1 minute cooldown.', cast: 0, cooldown: 60000, gcd: false },
+  { id: 'trinket1', name: 'Trinket 1', description: 'Uses the on-use effect of the trinket in the first slot. On-use trinkets share a 20 sec cooldown.', cast: 0, gcd: false },
+  { id: 'trinket2', name: 'Trinket 2', description: 'Uses the on-use effect of the trinket in the second slot. On-use trinkets share a 20 sec cooldown.', cast: 0, gcd: false },
   { id: 'potion', name: 'Potion', description: 'Your combat potion, one before the pull and one in the fight.', cast: 0, gcd: false },
 ]
 

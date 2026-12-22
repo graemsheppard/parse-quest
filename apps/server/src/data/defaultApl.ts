@@ -5,6 +5,7 @@ actions+=/potion,if=fight_remains<26.5
 actions+=/blood_fury,if=buff.recklessness.up|fight_remains<=16.5|buff.forged_fury.up|buff.rageheart.up
 actions+=/berserking,if=buff.recklessness.up|fight_remains<=16.5
 actions+=/synapse_springs,if=time>=1.5
+actions+=/hyperspeed_accelerators,if=time>=1.5
 actions+=/recklessness,if=time>=1.5
 actions+=/deadly_calm,if=(fight_remains>122&time>=1.5&cooldown.heroic_strike.remains<1.5)|(fight_remains<122&execute&(cooldown.heroic_strike.remains<1.5|fight_remains<11))
 actions+=/inner_rage

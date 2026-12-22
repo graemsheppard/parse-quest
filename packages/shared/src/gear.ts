@@ -80,6 +80,12 @@ export interface ItemEffectInfo {
   onUse?: { cooldownMs: number }
   /** Tooltip text after Equip or Use. */
   description?: string
+  /** What has to happen for the proc to go off (a healing trinket never procs for a warrior). Missing means anything. */
+  trigger?: 'melee' | 'ranged' | 'spell' | 'periodic' | 'heal' | 'defensive' | 'any'
+  /** The proc only goes off on a critical strike. */
+  onCrit?: boolean
+  /** The buff stacks this many times, each proc adding its stats once more. */
+  maxStacks?: number
 }
 
 /** A catalog item (stats at its base item level, before suffix/gems/enchant/reforge). */

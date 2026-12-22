@@ -63,7 +63,7 @@ export interface WeaponProfile {
 
 export interface TrinketEffect {
   itemId: number
-  slot: 'trinket1' | 'trinket2'
+  slot: 'trinket1' | 'trinket2' | 'mainHand'
   effect: ItemEffectInfo
 }
 
@@ -83,8 +83,12 @@ export interface CombatSetup {
   sets: Map<string, number>
   trinkets: TrinketEffect[]
   landslide: boolean
+  hurricane: boolean
+  /** Swordguard Embroidery on the cloak. */
+  swordguard: boolean
   /** Gloves with the Synapse Springs tinker: an on-use Strength boost. */
   synapseSprings: boolean
+  hyperspeed: boolean
   /** Pieces needed to recompute stats when temporary stat buffs change. */
   base: { strengthPre: number; agilityPre: number; staminaPre: number; flatAttackPower: number; critPercent: number }
   statMultiplier: number
@@ -170,7 +174,8 @@ export function computeSetup(
 
   const hasMeta = hasCritMeta(gear)
   const trinkets: TrinketEffect[] = []
-  for (const slot of ['trinket1', 'trinket2'] as const) {
+  // weapons with a proc (Kiril) are handled alongside the trinkets
+  for (const slot of ['trinket1', 'trinket2', 'mainHand'] as const) {
     const spec = gear[slot]
     const effect = spec ? ITEMS_BY_ID.get(spec.itemId)?.effect : undefined
     if (spec && effect) trinkets.push({ itemId: spec.itemId, slot, effect })
@@ -191,7 +196,10 @@ export function computeSetup(
     sets: setPieceCounts(gear),
     trinkets,
     landslide: gear.mainHand?.enchantId === 4099,
+    hurricane: gear.mainHand?.enchantId === 4083,
+    swordguard: gear.back?.enchantId === 4118,
     synapseSprings: gear.hands?.enchantId === 4179,
+    hyperspeed: gear.hands?.enchantId === 3604,
     base: {
       strengthPre,
       agilityPre,

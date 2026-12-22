@@ -47,6 +47,8 @@ function stateful<T>(verb: string, path: string, body?: unknown, query?: Record<
 export const api = {
   classes: () => request<ClassInfo[]>('GET', '/classes'),
   bosses: () => request<BossDto[]>('GET', '/bosses'),
+  /** What a boss can drop for this class, with which of it the player already owns. */
+  bossLoot: (bossId: string, wowClass: string, heroic: boolean) => stateful<BossLootEntry[]>('GET', `/boss-loot/${encodeURIComponent(bossId)}`, undefined, { class: wowClass, heroic: String(heroic) }),
   talents: (classId: string) => request<TalentData>('GET', `/classes/${classId}/talents`),
   spellbook: (classId: string, race: string) => request<SpellInfo[]>('GET', `/classes/${classId}/spellbook?race=${race}`),
   abilities: (classId: string) => request<AbilityInfo[]>('GET', `/classes/${classId}/abilities`),
@@ -71,6 +73,18 @@ export interface BossDto {
   armor: number
   enrageMs: number
   recommendedItemLevel?: number
+}
+
+export interface BossLootEntry {
+  itemId: number
+  name: string
+  icon?: string
+  quality?: number
+  itemLevel?: number
+  owned: boolean
+  tier: boolean
+  item?: GearItem
+  tokenText?: string
 }
 
 export interface RandomSuffix { id: number; name: string }

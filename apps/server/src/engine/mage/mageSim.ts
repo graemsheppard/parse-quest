@@ -8,7 +8,7 @@ import type { MageSetup } from './mageSetup'
  * (driven by people and bots) or on its own through `runFireFight`.
  */
 
-export type MageSpellId = 'fireball' | 'pyroblast' | 'scorch' | 'fireBlast' | 'livingBomb' | 'combustion' | 'flameOrb' | 'pyroblastDot' | 'livingBombDot' | 'livingBombExplosion' | 'combustionDot' | 'ignite' | 'flameOrbTick' | 'flameOrbExplosion' | 'mirrorImage' | 'mirrorImageHit' | 'avalanche' | 'darkmoonVolcano'
+export type MageSpellId = 'fireball' | 'pyroblast' | 'scorch' | 'fireBlast' | 'livingBomb' | 'combustion' | 'flameOrb' | 'pyroblastDot' | 'livingBombDot' | 'livingBombExplosion' | 'combustionDot' | 'ignite' | 'flameOrbTick' | 'flameOrbExplosion' | 'mirrorImage' | 'mirrorImageHit' | 'avalanche' | 'darkmoonVolcano' | 'cunningOfTheCruel' | 'rathrak'
 
 export interface MageOptions {
   /** Seconds of fight. */
@@ -64,7 +64,7 @@ export class MageSim {
   gcdEnd = 0
   /** When the current cast (if any) finishes. */
   busyUntil = 0
-  cooldowns: Record<string, number> = { manaGem: -Infinity, combustion: -Infinity, flameOrb: -Infinity, mirrorImage: -Infinity, fireBlast: -Infinity, volcanicPotion: 0, berserking: -Infinity }
+  cooldowns: Record<string, number> = { manaGem: -Infinity, combustion: -Infinity, flameOrb: -Infinity, mirrorImage: -Infinity, fireBlast: -Infinity, volcanicPotion: 0, berserking: -Infinity, synapse: -Infinity, hyperspeed: -Infinity }
 
   hotStreakUntil = -Infinity
   critStreak = 0
@@ -82,7 +82,7 @@ export class MageSim {
   readonly talent: (id: string) => number
   private readonly baseHaste: number
   /** Stat procs from trinkets (and their cooldowns) that are running right now. */
-  procBuffs: { name: string; until: number; stats: PotionBuff['stats'] }[] = []
+  procBuffs: { name: string; until: number; stats: PotionBuff['stats']; stacks?: number }[] = []
   private procReadyAt = new Map<number, number>()
   private enchantReadyAt = new Map<number, number>()
   private readonly baseCrit: number
@@ -187,21 +187,78 @@ export class MageSim {
     }
   }
 
-  /** Trinkets that go off when a damaging spell is cast: a chance to give stats for a while, with an internal cooldown. */
+  /** Adds a stat buff; a stacking one (maxStacks above 1) gains a stack, refreshes its time, and its stats grow with the stacks. */
+  private addProcBuff(name: string, durationMs: number, stats: PotionBuff['stats'], maxStacks = 1) {
+    const live = this.procBuffs.filter((b) => this.t < b.until)
+    const before = live.find((b) => b.name === name)
+    const stacks = Math.min(maxStacks, (before?.stacks ?? 0) + 1)
+    const scaled: PotionBuff['stats'] = {}
+    for (const k of Object.keys(stats) as (keyof PotionBuff['stats'])[]) scaled[k] = (stats[k] ?? 0) * stacks
+    this.procBuffs = live.filter((b) => b.name !== name)
+    this.procBuffs.push({ name, until: this.t + durationMs / 1000, stats: scaled, stacks })
+  }
+
+  /** Trinkets and weapons that go off when a damaging spell is cast: a chance to give stats (stacking ones every time) or to deal damage, with an internal cooldown. */
   private trinketProcs() {
     for (const trinket of this.setup.trinkets) {
-      const { proc, stats, durationMs, onUse } = trinket.effect
-      if (!proc || onUse || !proc.chance || proc.chance >= 1 || !durationMs || Object.keys(stats).length === 0) continue
-      if (this.t < (this.procReadyAt.get(trinket.itemId) ?? 0)) continue
-      if (this.opts.rand() >= proc.chance) continue
-      this.procReadyAt.set(trinket.itemId, this.t + (proc.icdMs ?? 0) / 1000)
-      if (trinket.itemId === 62047) {
+      const { proc, stats, durationMs, trigger, onCrit, maxStacks } = trinket.effect
+      const id = trinket.itemId
+      // Cunning of the Cruel: a Shadowbolt Volley
+      if (id === 77208 || id === 77980 || id === 78000) {
+        if (this.t < (this.procReadyAt.get(id) ?? 0) || this.opts.rand() >= 0.45) continue
+        this.procReadyAt.set(id, this.t + 9)
+        const [min, max] = id === 78000 ? [3183, 4774] : id === 77980 ? [2498, 3747] : [2820, 4230]
+        const crit = this.opts.rand() < this.critChance('scorch')
+        this.record('cunningOfTheCruel', (min + this.opts.rand() * (max - min)) * this.setup.env.spellDamageTaken * this.setup.env.damageDealtMultiplier * (crit ? this.critMult : 1), crit)
+        continue
+      }
+      // Rathrak, the Poisonous Mind: poison for nature damage over ten seconds
+      if (id === 77195 || id === 78475 || id === 78484) {
+        if (this.t < (this.procReadyAt.get(id) ?? 0) || this.opts.rand() >= 0.15) continue
+        this.procReadyAt.set(id, this.t + 17)
+        const total = id === 78475 ? 9830 : id === 78484 ? 7715 : 8710
+        for (let k = 1; k <= 5; k++) {
+          this.at(this.t + 2 * k, () => this.record('rathrak', (total / 5) * this.setup.env.spellDamageTaken * this.setup.env.damageDealtMultiplier))
+        }
+        continue
+      }
+      if (!proc || proc.chance === undefined || !durationMs || Object.keys(stats).length === 0) continue
+      // only what the trinket is worded for: melee and healing ones do nothing for a mage, and crit-only ones are not modelled
+      if (trigger && trigger !== 'spell' && trigger !== 'any') continue
+      if (onCrit) continue
+      if (proc.chance >= 1 && !(maxStacks && maxStacks > 1) && !trigger) continue
+      if (this.t < (this.procReadyAt.get(id) ?? 0)) continue
+      if (proc.chance < 1 && this.opts.rand() >= proc.chance) continue
+      this.procReadyAt.set(id, this.t + (proc.icdMs ?? 0) / 1000)
+      if (id === 62047) {
         const crit = this.opts.rand() < this.critChance('scorch')
         this.record('darkmoonVolcano', (900 + this.opts.rand() * 600 + 0.1 * this.spellPower) * this.globalMult * (crit ? this.critMult : 1), crit)
       }
-      this.procBuffs = this.procBuffs.filter((b) => this.t < b.until)
-      this.procBuffs.push({ name: trinket.effect.name, until: this.t + durationMs / 1000, stats })
+      this.addProcBuff(trinket.effect.name, durationMs, stats, maxStacks)
     }
+  }
+
+  /** Can this on-use trinket be used now? (Heart of Ignacious only pays off with a full set of stacks.) */
+  trinketReady(trinket: MageSetup['trinkets'][number], left: number): boolean {
+    const e = trinket.effect
+    if (!e.onUse || this.t < (this.cooldowns[trinket.slot] ?? -Infinity) || this.t < (this.cooldowns.trinketShared ?? -Infinity)) return false
+    if (trinket.itemId === 59514 || trinket.itemId === 65110) return (this.procBuffs.find((b) => b.name === e.name && this.t < b.until)?.stacks ?? 0) >= 5 || left < 20
+    return Object.keys(e.stats).length > 0 && left > 6
+  }
+
+  /** Use an on-use trinket: its buff, the trinket's own cooldown, and the 20 second lockout on the other one. */
+  useTrinket(trinket: MageSetup['trinkets'][number]) {
+    const e = trinket.effect
+    this.cooldowns[trinket.slot] = this.t + (e.onUse?.cooldownMs ?? 120000) / 1000
+    this.cooldowns.trinketShared = this.t + 20
+    if (trinket.itemId === 59514 || trinket.itemId === 65110) {
+      const buff = this.procBuffs.find((b) => b.name === e.name && this.t < b.until)
+      const stacks = buff?.stacks ?? 0
+      this.procBuffs = this.procBuffs.filter((b) => b !== buff)
+      if (stacks > 0) this.procBuffs.push({ name: 'Heart of Ignacious', until: this.t + 20, stats: { hasteRating: stacks * (trinket.itemId === 65110 ? 363 : 321) }, stacks })
+      return
+    }
+    if (e.durationMs) this.procBuffs.push({ name: e.name, until: this.t + e.durationMs / 1000, stats: { ...e.stats } as PotionBuff['stats'], stacks: 1 })
   }
 
   get haste() {
@@ -608,6 +665,12 @@ export class MageSim {
     this.potionStats = potion.stats
     this.potionUntil = this.t + potion.durationMs / 1000
   }
+  /** Glove tinkers: Synapse Springs (+480 Intellect, 10 s) and Hyperspeed Accelerators (+240 haste, 12 s), each on a 1 minute cooldown. */
+  useTinker(kind: 'synapse' | 'hyperspeed') {
+    this.cooldowns[kind] = this.t + 60
+    if (kind === 'synapse') this.procBuffs.push({ name: 'Synapse Springs', until: this.t + 10, stats: { intellect: 480 } as PotionBuff['stats'], stacks: 1 })
+    else this.procBuffs.push({ name: 'Hyperspeed Acceleration', until: this.t + 12, stats: { hasteRating: 240 } as PotionBuff['stats'], stacks: 1 })
+  }
   useBerserking() {
     this.cooldowns.berserking = this.t + 180
     this.berserkingUntil = this.t + 10
@@ -625,6 +688,10 @@ export const mageRng = (seed: number) => () => {
 /** The fire priority list from wowsims (ui/fire.apl.json), reduced to what a single target needs. */
 export function fireBrain(sim: MageSim): 'fireball' | 'pyroblast' | 'scorch' | 'fireBlast' | 'livingBomb' | 'combustion' | 'flameOrb' | 'mirrorImage' | 'wait' | 'mageArmor' | 'moltenArmor' {
   const left = sim.opts.duration - sim.t
+  // on-use trinkets go off as soon as they are ready, like the wowsims "other cooldowns"
+  for (const trinket of sim.setup.trinkets) if (sim.trinketReady(trinket, left)) sim.useTrinket(trinket)
+  if (sim.setup.synapseSprings && sim.t >= sim.cooldowns.synapse && left > 10) sim.useTinker('synapse')
+  if (sim.setup.hyperspeed && sim.t >= sim.cooldowns.hyperspeed && left > 12) sim.useTinker('hyperspeed')
   if (sim.setup.race === 'troll' && sim.t >= sim.cooldowns.berserking && left > 7 && sim.t > 0) sim.useBerserking()
   const comboReady = sim.ready('combustion') && sim.talent('combustion') > 0
   if (sim.opts.usePotion && comboReady && sim.t < sim.cooldowns.volcanicPotion && (sim.lb.length > 0 || left < 40)) sim.usePotion()

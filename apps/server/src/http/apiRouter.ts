@@ -16,6 +16,7 @@ import spellbookJson from '../data/generated/spellbook.json'
 import type { SpellInfo } from '@parse-quest/shared'
 import { CharacterStore } from '../game/characterStore'
 import { StashStore } from '../game/stashStore'
+import { bossLootTable } from '../game/loot'
 import { legacyProfile } from '../game/legacyProfile'
 import { itemSlotsFor, listItems } from '../game/itemRules'
 import type { RoomManager } from '../game/roomManager'
@@ -99,7 +100,6 @@ const MAGE_CASTS: Record<string, { cast: string; cooldown?: string; description?
   mirror_image: { cast: 'Instant', cooldown: '3 min cooldown', description: 'Summons three Mirror Images for 30 sec that attack your target once the fight has begun.' },
 }
 const MAGE_SPELLBOOK = withTalent(mageSpellbookJson as SpellInfo[])
-  .filter((s) => s.id !== 'synapse_springs')
   .map((s) => ({ ...s, ...(MAGE_CASTS[s.id] ?? {}) }))
 
 export function createApiRouter(rooms: RoomManager): Router {
@@ -179,6 +179,7 @@ export function createApiRouter(rooms: RoomManager): Router {
   }
 
   stateful('GET', '/gear-presets', ({ characters }) => [...GEAR_PRESET_IDS, ...MAGE_PRESET_IDS].filter((id) => characters.presetAvailable(id)))
+  stateful('GET', '/boss-loot/:bossId', ({ stash }, req) => bossLootTable(req.params.bossId, stash, req.query.heroic !== 'false', parseClass(req.query.class ?? 'warrior')))
   stateful('GET', '/stash', ({ stash }, req) => stash.list(req.query.slot))
   stateful('GET', '/characters', ({ characters }) => characters.list().map((c) => characters.toDto(c)))
   stateful('POST', '/characters', ({ characters }, req) => {

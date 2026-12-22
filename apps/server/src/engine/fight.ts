@@ -349,7 +349,7 @@ export class Fight {
     p: PlayerSim,
     id: AuraId,
     durationMs: number,
-    opts: { addStack?: boolean; maxStacks?: number; stats?: Partial<Stats> } = {},
+    opts: { addStack?: boolean; maxStacks?: number; stats?: Partial<Stats>; stackStats?: Partial<Stats> } = {},
   ): void {
     const existing = p.auras.get(id)
     const stacksBefore = existing?.stacks ?? 0
@@ -366,8 +366,9 @@ export class Fight {
     }
     if (SPEED_AURAS.has(id)) this.withSpeedChange(p, apply)
     else apply()
+    if (existing && opts.stackStats && stacks > stacksBefore) this.addStats(p, id, opts.stackStats)
     if (!existing) {
-      if (opts.stats) this.applyStats(p, id, opts.stats)
+      if (opts.stats ?? opts.stackStats) this.applyStats(p, id, opts.stats ?? opts.stackStats!)
       if (id !== 'battle_stance' && id !== 'berserker_stance') this.emit({ type: 'buff_gain', sourceId: p.id, buffId: id })
     }
     if (id === 'rage_of_the_ages') p.attackPowerBonus = 1 + 0.01 * stacks
@@ -394,6 +395,17 @@ export class Fight {
   private applyStats(p: PlayerSim, id: AuraId, stats: Partial<Stats>): void {
     this.statAuras.set(`${p.id}:${id}`, stats)
     for (const [k, v] of Object.entries(stats)) p.dyn[k as keyof Stats] += v ?? 0
+  }
+
+  /** One more stack of a stacking stat buff: its stats go on top of what is already applied, and come off together. */
+  private addStats(p: PlayerSim, id: AuraId, stats: Partial<Stats>): void {
+    const key = `${p.id}:${id}`
+    const total: Partial<Stats> = { ...(this.statAuras.get(key) ?? {}) }
+    for (const [k, v] of Object.entries(stats)) {
+      total[k as keyof Stats] = (total[k as keyof Stats] ?? 0) + (v ?? 0)
+      p.dyn[k as keyof Stats] += v ?? 0
+    }
+    this.statAuras.set(key, total)
   }
 
   private removeStats(p: PlayerSim, id: AuraId, stats: Partial<Stats>): void {
@@ -682,15 +694,57 @@ export class Fight {
         this.gain(p, 'raw_fury', 15000, { addStack: true, maxStacks: 5 })
         continue
       }
+      // Matrix Restabilizer: the highest of crit, haste and mastery
+      if (id === 68994 || id === 69150) {
+        if (this.now < (p.icds.get(icdKey) ?? -Infinity) || this.rng() >= 0.2) continue
+        p.icds.set(icdKey, this.now + 105000)
+        const st = p.setup.stats
+        const best = (['critRating', 'hasteRating', 'masteryRating'] as const).reduce((a, b) => (st[b] + p.dyn[b] > st[a] + p.dyn[a] ? b : a))
+        this.gain(p, 'matrix_restabilizer', 30000, { stats: { [best]: id === 69150 ? 1834 : 1624 } })
+        continue
+      }
+      // Vial of Shadows: an extra physical attack
+      if (id === 77207 || id === 77999) {
+        if (this.now < (p.icds.get(icdKey) ?? -Infinity) || this.rng() >= 0.45) continue
+        p.icds.set(icdKey, this.now + 9000)
+        const [min, max] = id === 77999 ? [4546, 6819] : [4028, 6042]
+        const spec = this.baseSpec(p, 'vial_of_shadows', 'proc', 'critOnly', min + (max - min) * this.rng())
+        this.deal(p, spec, this.resolve(p, spec))
+        continue
+      }
+      // Kiril, Fury of Beasts: a stack of Agility every second for ten seconds
+      if (id === 77194 || id === 78473) {
+        if (this.now < (p.icds.get(icdKey) ?? -Infinity) || this.rng() >= 0.15) continue
+        p.icds.set(icdKey, this.now + 55000)
+        this.gain(p, 'fury_of_the_beast', 20000, { addStack: true, maxStacks: 10, stackStats: { agility: 107 } })
+        for (let k = 1; k < 10; k++) {
+          this.at(this.now + k * 1000, () => {
+            if (p.has('fury_of_the_beast')) this.gain(p, 'fury_of_the_beast', 20000, { addStack: true, maxStacks: 10, stackStats: { agility: 107 } })
+          })
+        }
+        continue
+      }
       if (!e.proc) continue
+      // a proc only goes off for what it is worded for: a healing or spell trinket does nothing for a warrior, and crit-only ones need the crit
+      if (e.trigger && e.trigger !== 'melee' && e.trigger !== 'any') continue
+      if (e.onCrit && !crit) continue
       if (this.now < (p.icds.get(icdKey) ?? -Infinity)) continue
       const chance = e.proc.chance ?? ((e.proc.ppm ?? 0) * s.weapon.speed) / 60
       if (this.rng() >= chance) continue
       if (e.proc.icdMs) p.icds.set(icdKey, this.now + e.proc.icdMs)
-      this.gain(p, this.effectAuraId(t.itemId, e.name), e.durationMs ?? 20000, { stats: e.stats })
+      const aura = this.effectAuraId(t.itemId, e.name)
+      if (e.maxStacks && e.maxStacks > 1) this.gain(p, aura, e.durationMs ?? 20000, { addStack: true, maxStacks: e.maxStacks, stackStats: e.stats })
+      else this.gain(p, aura, e.durationMs ?? 20000, { stats: e.stats })
     }
     if (s.landslide && this.rng() < (1 * s.weapon.speed) / 60) {
       this.gain(p, 'landslide', DURATIONS.landslide, { stats: { attackPower: 1000 } })
+    }
+    // Hurricane: about 1 proc per minute on a melee hit, +450 haste for 12 sec
+    if (s.hurricane && this.rng() < (1 * s.weapon.speed) / 60) this.gain(p, 'hurricane', 12000, { stats: { hasteRating: 450 } })
+    // Swordguard Embroidery (cloak): 15% on a damaging melee or ranged attack, 55 sec cooldown, +1000 attack power for 15 sec
+    if (s.swordguard && this.now >= (p.icds.get('swordguard') ?? -Infinity) && this.rng() < 0.15) {
+      p.icds.set('swordguard', this.now + 55000)
+      this.gain(p, 'swordguard_embroidery', 15000, { stats: { attackPower: 1000 } })
     }
   }
 
@@ -810,6 +864,9 @@ export class Fight {
         break
       case 'synapse_springs':
         if (!p.setup.synapseSprings) return 'unusable'
+        break
+      case 'hyperspeed_accelerators':
+        if (!p.setup.hyperspeed) return 'unusable'
         break
       case 'berserking':
         if (p.setup.race !== 'troll') return 'unusable'
@@ -1170,6 +1227,8 @@ export class Fight {
       case 'commanding_shout':
         p.addRage(20)
         this.gain(p, 'commanding_shout', p.hasGlyph('command') ? 240000 : 120000)
+        // the Molten Giant 2-piece goes off for either shout
+        if (t12 >= 2) this.gain(p, 'burning_rage', DURATIONS.burningRage - 3000 * p.rank('boomingVoice'))
         break
       case 'arcane_torrent':
         p.addRage(15)
@@ -1185,7 +1244,9 @@ export class Fight {
         break
       case 'battle_shout':
         p.addRage(20)
-        if (t12 >= 2) this.gain(p, 'burning_rage', DURATIONS.burningRage)
+        // its Strength and Agility are already part of the raid buffs from the start; the buff is shown so you can see it is up
+        this.gain(p, 'battle_shout', p.hasGlyph('battle') ? 240000 : 120000)
+        if (t12 >= 2) this.gain(p, 'burning_rage', DURATIONS.burningRage - 3000 * p.rank('boomingVoice'))
         break
       case 'blood_fury':
         this.gain(p, 'blood_fury', DURATIONS.bloodFury, { stats: { attackPower: 1169 } })
@@ -1193,6 +1254,9 @@ export class Fight {
       case 'synapse_springs':
         // raises the highest primary stat, which is Strength for a warrior
         this.gain(p, 'synapse_springs', DURATIONS.synapseSprings, { stats: { strength: 480 } })
+        break
+      case 'hyperspeed_accelerators':
+        this.gain(p, 'hyperspeed_acceleration', 12000, { stats: { hasteRating: 240 } })
         break
       case 'berserking':
         this.gain(p, 'berserking', DURATIONS.berserking)

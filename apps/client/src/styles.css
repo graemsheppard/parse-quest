@@ -1068,3 +1068,28 @@ button.socket3:hover:not(:disabled) { transform: none; box-shadow: inset 0 0 6px
 .settingsRow input[type=range] { accent-color: var(--accent); width: 100%; }
 .randomEnchant { color: #6fd0ff; font-weight: 600; }
 .ttRandom { color: #6fd0ff; margin-top: 4px; }
+
+/* boss loot table: replaces the card's contents while hovering a boss */
+.bossList > li.bossItem { position: relative; }
+.bossItem .bossCard > * { transition: opacity .28s cubic-bezier(.4, 0, .2, 1), transform .4s cubic-bezier(.22, 1, .36, 1); }
+.bossItem.hasLoot:hover .bossCard > *, .bossItem.hasLoot:focus-within .bossCard > * { opacity: 0; transform: scale(.97); }
+.bossLoot { cursor: pointer; position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; padding: 12px 14px 10px; border-radius: 14px; background: linear-gradient(180deg, #1c1c26, #15151c); border: 1px solid rgba(255, 255, 255, .16); opacity: 0; visibility: hidden; transform: translateY(10px) scale(.99); transition: opacity .25s cubic-bezier(.4, 0, .2, 1), transform .4s cubic-bezier(.22, 1, .36, 1), visibility 0s linear .4s; }
+.bossItem:hover .bossLoot, .bossItem:focus-within .bossLoot { opacity: 1; visibility: visible; transform: none; transition-delay: .08s, .08s, 0s; }
+.bossLootHead { flex: none; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 8px; font-size: .85rem; }
+.bossLootHead span { color: #9a9aa3; font-size: .75rem; }
+.bossLoot ul { list-style: none; margin: 0; padding: 0 6px 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 14px; flex: 1; min-height: 0; overflow-y: auto; align-content: start; padding-bottom: 38px; scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, .25) transparent; }
+.bossLoot li { display: flex; align-items: center; gap: 8px; min-width: 0; font-size: .82rem; }
+.bossLoot .lootName { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bossLoot li.missing { color: #6d6d78; }
+.bossLoot li.missing .itemIcon { filter: grayscale(1); opacity: .45; }
+.bossLoot .lootTag { font-size: .65rem; text-transform: uppercase; letter-spacing: .05em; padding: 1px 5px; border-radius: 4px; background: rgba(255, 138, 31, .2); color: #ffa550; }
+.bossLoot li.missing .lootTag { filter: grayscale(1); opacity: .6; }
+.bossLoot .lootIlvl { color: #8a8a94; font-size: .75rem; }
+.bossLoot .bossLootFight { position: absolute; right: 12px; bottom: 10px; display: inline-flex; align-items: center; gap: 6px; padding: 6px 16px; border-radius: var(--radius); font-weight: 700; font-size: .85rem; letter-spacing: .03em; color: #fff; background: linear-gradient(135deg, var(--ui) 0%, var(--ui-2) 100%); border: 1px solid rgba(255, 255, 255, .35); text-shadow: 0 1px 2px rgba(0, 0, 20, .45); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35), 0 4px 16px -4px rgba(var(--ui-rgb), .8); transition: transform .2s ease, box-shadow .2s ease, background .2s ease; }
+.bossLoot .bossLootFight span { transition: transform .2s ease; }
+.bossLoot:hover .bossLootFight { background: linear-gradient(135deg, #9488ff 0%, #52d2ff 100%); border-color: #fff; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45), 0 6px 24px -2px rgba(var(--ui-rgb), 1); transform: translateY(-1px); }
+.bossLoot:hover .bossLootFight span { transform: translateX(3px); }
+.bossLoot li { cursor: pointer; }
+.bossLoot .lootIcon { flex: none; display: inline-flex; }
+.bossLoot li { opacity: 0; transform: translateY(4px); transition: opacity .3s ease, transform .35s cubic-bezier(.22, 1, .36, 1); }
+.bossItem:hover .bossLoot li, .bossItem:focus-within .bossLoot li { opacity: 1; transform: none; transition-delay: calc(.12s + var(--n, 0) * 18ms); }

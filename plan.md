@@ -222,4 +222,15 @@ Method, same as Arms Warrior: port the wowsims/cata reference sim, then validate
 - `Fight` holds `players` (warriors) and `mages` (`MageActor`, wrapping `MageSim`) side by side on one clock, so both classes fight the same boss; snapshot/result merge them (`PlayerSnapshot.wowClass/mana/maxMana`).
 - Server API is per class: abilities, spellbook, talents, glyphs, items, presets. Loot rolls use the character's class (tier sets: Firelord's Vestments, Firehawk Robes of Conflagration, Time Lord's Regalia).
 - Client: class select/create flow, per-class talents, glyph board, gear screen (stats, off hand slot, presets), prepare screen, fight screen (mana bar, hasted GCD sweep, debuffs, no stance bar), Fire spellbook tab, default action bar for new mages.
-- Known gaps: no mage trinket effects, Mirror Image or Synapse Springs; no mage bots (bots stay warriors); mage sounds use synthesized stand-ins until URLs are added to `soundSources.ts`; Mage Armor/Molten Armor swap is manual for humans.
+- Mage trinkets (procs, stacking, on-use buttons with the shared 20 sec lockout), Synapse Springs and Hyperspeed Accelerators are implemented. Known gaps: no mage bots (bots stay warriors); mage sounds use synthesized stand-ins until URLs are added to `soundSources.ts`; Mage Armor/Molten Armor swap is manual for humans.
+
+## New class checklist (do not ship a class without all of this)
+
+A class is not done when the rotation works. Every class must also have:
+
+1. **On-use trinkets and tinkers**: Trinket 1 / Trinket 2 buttons, the shared 20 sec offensive trinket lockout, and bots that use them; glove tinkers (Synapse Springs, Hyperspeed Accelerators) and racials as buttons.
+2. **Proc items done properly**: stacking procs (max stacks), the trigger the item is worded for (melee, ranged, spell, periodic, healing), crit-only procs, internal cooldowns, and weapon and cloak enchant procs (Landslide, Hurricane, Power Torrent, Swordguard/Lightweave/Darkglow). Healing or tank-only trinkets must do nothing for a DPS class. Run `apps/server/scripts/fetchItemEffects.mjs` and compare with wowsims `sim/common/cata/*.go` before shipping; custom-coded items (Apparatus of Khaz'goroth, Bone-Link Fetish, Matrix Restabilizer...) are not in the generated data and need an entry in `MISSING_EFFECTS` in `catalog.ts`.
+3. **Set bonuses**: every tier 2pc/4pc that affects damage is implemented and its effect is visible as a buff where the game shows one (for example Burning Rage from the Molten Giant 2pc).
+4. **Every buff and debuff is shown**: any aura the engine adds (`gain()`, snapshot buffs) needs an icon in `auraIcons.ts` (or a spellbook/trinket icon) and a tooltip in `auraInfo.ts`. Casting a shout, stance, cooldown or consumable shows its buff too.
+5. **An audit pass**: list every aura id the engine produces and check icon + tooltip exist; list every equippable trinket, weapon and enchant for the class and check it does what its tooltip says.
+

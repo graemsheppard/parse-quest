@@ -71,7 +71,7 @@ export function RoomLobby({ room, me, error, onView, onSelectBoss, onCancel, onL
         {isHost && humans < 2 && !raid && <p className="muted">Share the code with your friends. You can pick a boss now or when they have joined.</p>}
       </section>
       {isHost && !raid && <RaidSelect cleared={me.cleared} onSelect={setRaid} />}
-      {isHost && raid && <FightSelect raidId={raid} equippedIlvl={averageItemLevel(me)} onSelect={(boss) => { setRaid(null); onSelectBoss(boss) }} />}
+      {isHost && raid && <FightSelect raidId={raid} equippedIlvl={averageItemLevel(me)} wowClass={me.class} onSelect={(boss) => { setRaid(null); onSelectBoss(boss) }} />}
     </main>
   )
 }

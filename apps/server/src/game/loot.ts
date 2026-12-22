@@ -115,3 +115,59 @@ export function rollLoot(bossId: string, stash: StashStore, rand: () => number =
   for (const id of bonus) loot.push(describe(id, 'bonus'))
   return loot
 }
+
+/** One line of a boss's loot table: what it can drop for this class and whether the player already owns it. */
+export interface BossLootEntry {
+  itemId: number
+  name: string
+  icon?: string
+  quality?: number
+  itemLevel?: number
+  owned: boolean
+  /** A piece of the class's tier set (shown as its token). */
+  tier: boolean
+  /** Full item data for the tooltip; tier tokens have none. */
+  item?: GearItem
+  /** For a tier token: what it is turned in for. */
+  tokenText?: string
+}
+
+const TOKEN_KIND: Record<WowClass, string> = { warrior: 'Protector', mage: 'Vanquisher' }
+const TOKEN_PREFIX: Record<string, string> = { 'blackwing-descent': 'Forlorn', 'throne-of-the-four-winds': 'Forlorn', 'bastion-of-twilight': 'Forlorn', firelands: 'Fiery', 'dragon-soul': 'Corrupted' }
+const TOKEN_NAME: Partial<Record<ItemSlot, { word: string; icon: string }>> = {
+  head: { word: 'Helm', icon: 'inv_helmet_24' },
+  shoulder: { word: 'Shoulders', icon: 'inv_shoulder_22' },
+  chest: { word: 'Chest', icon: 'inv_chest_chain_10' },
+  hands: { word: 'Gauntlets', icon: 'inv_gauntlets_29' },
+  legs: { word: 'Leggings', icon: 'inv_misc_desecrated_platepants' },
+}
+
+/** Everything this boss can drop that the class can use, with its tier piece shown as the token that drops, for showing the loot table before a fight. */
+export function bossLootTable(bossId: string, stash: StashStore, heroic: boolean, wowClass: WowClass): BossLootEntry[] {
+  const raid = raidOfBoss(bossId)
+  if (!raid) return []
+  const table = heroic ? LOOT : LOOT.normal
+  const ids = (table.bosses[bossId] ?? []).filter((id) => ITEMS_BY_ID.get(id)?.classes.includes(wowClass))
+  const setName = TIER_SET_BY_CLASS[wowClass][raid.id]
+  const slot = TIER_SLOT[bossId]
+  // Al'Akir drops the Essence of the Forlorn, a token for any piece of the Tier 11 set
+  const pieces = ITEMS.filter((i) => i.setName === TIER_SET_BY_CLASS[wowClass]['throne-of-the-four-winds'])
+  const versions = slot ? ITEMS.filter((i) => i.setName === setName && i.slot === slot) : bossId === 'alakir' ? pieces : []
+  const levels = [...new Set(versions.map((i) => i.itemLevel))].sort((x, y) => x - y)
+  const wanted = heroic ? levels[levels.length - 1] : levels[levels.length >= 3 || bossId === 'alakir' ? (bossId === 'alakir' ? 0 : 1) : 0]
+  const tierIds = versions.filter((i) => i.itemLevel === wanted).map((i) => i.id)
+  const rows: BossLootEntry[] = ids.filter((id) => !tierIds.includes(id)).map((id) => {
+    const d = describe(id, 'boss')
+    return { itemId: id, name: d.name, icon: d.icon, quality: d.quality, itemLevel: d.itemLevel, owned: stash.owns(id), tier: false, item: d.item }
+  })
+  if (tierIds.length > 0) {
+    const prefix = TOKEN_PREFIX[raid.id] ?? ''
+    if (bossId === 'alakir') {
+      rows.push({ itemId: ESSENCE_ID, name: 'Essence of the Forlorn', icon: 'inv_spiritshard_01', quality: 4, itemLevel: wanted, owned: tierIds.every((id) => stash.owns(id)), tier: true, tokenText: `Turn in for any one piece of the ${setName} set.` })
+    } else if (slot && TOKEN_NAME[slot]) {
+      const t = TOKEN_NAME[slot]!
+      rows.push({ itemId: tierIds[0]!, name: `${t.word} of the ${prefix} ${TOKEN_KIND[wowClass]}`, icon: t.icon, quality: 4, itemLevel: wanted, owned: tierIds.some((id) => stash.owns(id)), tier: true, tokenText: `Turn in for the ${slot} piece of the ${setName} set.` })
+    }
+  }
+  return rows.sort((a, b) => Number(b.tier) - Number(a.tier) || (b.itemLevel ?? 0) - (a.itemLevel ?? 0) || a.name.localeCompare(b.name))
+}

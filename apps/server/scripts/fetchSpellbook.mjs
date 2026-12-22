@@ -61,6 +61,7 @@ const SPELLS = [
   ['arcane_torrent', 'spell', 69179, 'racial', 'blood_elf'],
   ['rocket_barrage', 'spell', 69041, 'racial', 'goblin'],
   ['synapse_springs', 'spell', 96230, 'items'],
+  ['hyperspeed_accelerators', 'spell', 54758, 'items'],
   ['potion', 'item', 58146, 'items'],
 ]
 
@@ -73,6 +74,7 @@ const OVERRIDES = {
   cleave: { description: 'A sweeping attack that strikes the target and an additional nearby enemy, dealing (6 + Attack power * 0.45) physical damage.' },
   intimidating_shout: { description: 'Causes the targeted enemy to cower in fear. Lasts 8 sec.' },
   synapse_springs: { description: 'Requires the Synapse Springs glove tinker (Engineering). Increases your highest primary stat by 480 for 10 sec.', cooldown: '1 min' },
+  hyperspeed_accelerators: { description: 'Requires the Hyperspeed Accelerators glove tinker (Engineering). Increases your haste rating by 240 for 12 sec.', cooldown: '1 min' },
   potion: { description: 'Increases your Strength by 1200 for 25 sec.', cooldown: '1 min' },
 }
 

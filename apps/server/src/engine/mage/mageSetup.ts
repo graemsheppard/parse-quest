@@ -64,7 +64,7 @@ export const MAGE_FULL_RAID: MageRaidEnvironment = {
 
 export interface MageTrinket {
   itemId: number
-  slot: 'trinket1' | 'trinket2'
+  slot: 'trinket1' | 'trinket2' | 'mainHand'
   effect: ItemEffectInfo
 }
 
@@ -87,6 +87,9 @@ export interface MageSetup {
   hasMeta: boolean
   sets: Map<string, number>
   trinkets: MageTrinket[]
+  /** Glove tinkers (Engineering): an on-use boost. */
+  synapseSprings: boolean
+  hyperspeed: boolean
   /** Weapon and cloak enchants that proc on spell hits. */
   enchantProcs: EnchantProc[]
   /** Pieces needed to recompute stats when temporary stat buffs change. */
@@ -137,7 +140,7 @@ export function computeMageSetup(
   const maxMana = MAGE_BASE.mana + 20 - 15 * 20 + stats.intellect * MANA_PER_INTELLECT + env.manaBuff
 
   const trinkets: MageTrinket[] = []
-  for (const slot of ['trinket1', 'trinket2'] as const) {
+  for (const slot of ['trinket1', 'trinket2', 'mainHand'] as const) {
     const spec = gear[slot]
     const effect = spec ? ITEMS_BY_ID.get(spec.itemId)?.effect : undefined
     if (spec && effect) trinkets.push({ itemId: spec.itemId, slot, effect })
@@ -161,6 +164,8 @@ export function computeMageSetup(
     hasMeta,
     sets: setPieceCounts(gear),
     trinkets,
+    synapseSprings: gear.hands?.enchantId === 4179,
+    hyperspeed: gear.hands?.enchantId === 3604,
     enchantProcs: enchantProcsFor(gear),
     base: { intellectPre, intellectMultiplier, flatSpellPower, flatCritPercent },
   }

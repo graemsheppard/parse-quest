@@ -290,7 +290,7 @@ function App() {
         )}
         {view.name === 'stash' && <StashScreen />}
         {view.name === 'fights' && flowChar && !view.raid && <RaidSelect cleared={flowChar.cleared} onSelect={(raid) => setView({ name: 'fights', id: flowChar.id, raid })} />}
-        {view.name === 'fights' && flowChar && view.raid && <FightSelect raidId={view.raid} equippedIlvl={averageItemLevel(flowChar)} onSelect={(boss) => setView({ name: 'fight', id: flowChar.id, boss })} />}
+        {view.name === 'fights' && flowChar && view.raid && <FightSelect raidId={view.raid} equippedIlvl={averageItemLevel(flowChar)} wowClass={flowChar.class} onSelect={(boss) => setView({ name: 'fight', id: flowChar.id, boss })} />}
         {view.name === 'create' && ready && <CreateFlow classes={classes} talents={talents} onFinish={close} />}
         {view.name === 'edit' && ready && <EditFlow key={view.id} characterId={view.id} tab={view.tab} classes={classes} talents={talents} onUpdate={updateCharacter} />}
       </main>

@@ -15,6 +15,12 @@ export const AURA_ICONS: Record<string, string> = {
   rageheart: 'inv_misc_ahnqirajtrinket_03',
   raw_fury: 'inv_misc_ahnqirajtrinket_03',
   forged_fury: 'inv_misc_ahnqirajtrinket_03',
+  titanic_power: 'inv_misc_enggizmos_20',
+  blessing_of_the_shaper: 'inv_misc_enggizmos_20',
+  matrix_restabilizer: 'inv_gizmo_electrifiedether',
+  fury_of_the_beast: 'polearm_2h_deathwingraiddw_d_01',
+  heart_of_ignacious: 'inv_misc_cat_trinket08',
+  accelerated: 'inv_summerfest_firepotion',
   deep_wounds: 'ability_backstab',
   rend: 'ability_gouge',
   colossus_smash: 'ability_warrior_colossussmash',
@@ -32,6 +38,7 @@ export const AURA_ICONS: Record<string, string> = {
   power_torrent: 'ability_paladin_sacredcleansing',
   heartsong: 'ability_paladin_sacredcleansing',
   hurricane: 'spell_nature_cyclone',
+  hyperspeed_acceleration: 'spell_shaman_elementaloath',
   lightweave_embroidery: 'spell_arcane_prismaticcloak',
   darkglow_embroidery: 'spell_nature_giftofthewaterspirit',
   swordguard_embroidery: 'ability_rogue_throwingspecialization',
@@ -47,6 +54,9 @@ export const SOURCE_ICONS: Record<string, string> = {
   deep_wounds: 'ability_backstab',
   fiery_attack: 'spell_fire_fireball02',
   bone_link_fetish: 'inv_misc_coin_12',
+  vial_of_shadows: 'inv_misc_gem_pearl_04',
+  cunning_of_the_cruel: 'spell_shadow_shadowbolt',
+  rathrak: 'spell_nature_corrosivebreath',
   pyroblast_dot: 'spell_fire_fireball02',
   living_bomb_dot: 'ability_mage_livingbomb',
   living_bomb_explosion: 'ability_mage_livingbomb',
@@ -63,6 +73,7 @@ export const SCHOOL_COLORS: Record<string, string> = {
   bleed: 'rgba(204, 58, 44, .65)',
   fire: 'rgba(255, 122, 46, .65)',
   nature: 'rgba(120, 200, 90, .65)',
+  shadow: 'rgba(150, 100, 210, .65)',
 }
 
 /** Buffs the engine tracks on the player that are really debuffs on the target. */

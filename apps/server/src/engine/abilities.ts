@@ -183,6 +183,15 @@ const CORE_ABILITIES: Partial<Record<AbilityId, AbilityDef>> = {
     mcd: true,
     cooldowns: () => ({ ss: COOLDOWNS.synapseSprings }),
   },
+  hyperspeed_accelerators: {
+    id: 'hyperspeed_accelerators',
+    name: 'Hyperspeed Accelerators',
+    description: 'Glove tinker (Engineering): +240 haste rating for 12s. 1 minute cooldown.',
+    rageCost: 0,
+    gcd: false,
+    mcd: true,
+    cooldowns: () => ({ hyper: COOLDOWNS.synapseSprings }),
+  },
   trinket1: trinketAbility('trinket1'),
   trinket2: trinketAbility('trinket2'),
   potion: {

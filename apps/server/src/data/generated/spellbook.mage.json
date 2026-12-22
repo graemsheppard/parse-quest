@@ -486,6 +486,15 @@
   "description": "Requires the Synapse Springs glove tinker (Engineering). Increases your highest primary stat by 480 for 10 sec."
  },
  {
+  "id": "hyperspeed_accelerators",
+  "name": "Hyperspeed Accelerators",
+  "icon": "spell_shaman_elementaloath",
+  "section": "items",
+  "cast": "Instant",
+  "cooldown": "1 min",
+  "description": "Requires the Hyperspeed Accelerators glove tinker (Engineering). Increases your haste rating by 240 for 12 sec."
+ },
+ {
   "id": "potion",
   "name": "Volcanic Potion",
   "icon": "inv_potiond_3",

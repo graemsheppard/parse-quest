@@ -20,8 +20,8 @@ const PROCS: EnchantProc[] = [
   { enchantId: 4083, name: 'Hurricane', stats: { hasteRating: 450 }, durationMs: 12000, chance: 0.15, icdMs: 45000 },
   { enchantId: 4084, name: 'Heartsong', stats: {}, durationMs: 15000, chance: 0.2, icdMs: 20000 },
   { enchantId: 4067, name: 'Avalanche', stats: {}, durationMs: 0, chance: 0.25, icdMs: 10000, damage: [463, 537] },
-  { enchantId: 4115, name: 'Lightweave Embroidery', stats: { intellect: 580 }, durationMs: 15000, chance: 0.35, icdMs: 45000 },
-  { enchantId: 4116, name: 'Darkglow Embroidery', stats: {}, durationMs: 15000, chance: 0.35, icdMs: 45000 },
+  { enchantId: 4115, name: 'Lightweave Embroidery', stats: { intellect: 580 }, durationMs: 15000, chance: 0.25, icdMs: 64000 },
+  { enchantId: 4116, name: 'Darkglow Embroidery', stats: {}, durationMs: 15000, chance: 0.3, icdMs: 57000 },
 ]
 
 /** The proc enchants on the weapon and cloak. */

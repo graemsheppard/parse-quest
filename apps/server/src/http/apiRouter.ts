@@ -103,7 +103,8 @@ const MAGE_CASTS: Record<string, { cast: string; cooldown?: string; description?
 const MAGE_SPELLBOOK = withTalent(mageSpellbookJson as SpellInfo[])
   .map((s) => ({ ...s, ...(MAGE_CASTS[s.id] ?? {}) }))
 
-export function createApiRouter(rooms: RoomManager): Router {
+/** soloOnly (the desktop app): only private rooms with a boss and two bots, no shared rooms to join by code. */
+export function createApiRouter(rooms: RoomManager, options: { soloOnly?: boolean } = {}): Router {
   const router = Router()
 
   router.get('/health', (_req, res) => {
@@ -220,6 +221,7 @@ export function createApiRouter(rooms: RoomManager): Router {
 
   router.post('/rooms', (req, res) => {
     const { bossId, sameGear, sameTalents, difficulty } = createRoomBody.parse(req.body)
+    if (options.soloOnly && !bossId) return void res.status(403).json({ error: 'Multiplayer is not available in the desktop version yet' })
     res.status(201).json(rooms.create(bossId, { sameGear, sameTalents }, difficulty).dto())
   })
 

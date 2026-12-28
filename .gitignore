@@ -9,3 +9,6 @@ dist/
 apps/server/data/
 
 .claude/
+
+apps/desktop/build/
+apps/desktop/release/

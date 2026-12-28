@@ -7,6 +7,7 @@ import {
   type FightSnapshot,
   type PlayerSnapshot,
   type Stats,
+  effectAuraKey,
 } from '@parse-quest/shared'
 import type { BossDef } from '../data/bosses'
 import { ABILITIES } from './abilities'
@@ -50,7 +51,7 @@ const COMMUNION_DAMAGE = 1.03
 /** Gurthalak's tentacle: base Mind Flay tick damage by item (raid finder, normal, heroic), how long it stays, and how many can be out at once. */
 const GURTHALAK_TICK: Record<number, number> = { 78487: 9881, 77191: 11155, 78478: 12591 }
 const TENTACLE_MS = 12000
-const TENTACLE_LIMIT = 3
+const TENTACLE_LIMIT = 10
 const TENTACLE_CRIT_MULTIPLIER = 1.5
 /** A level 88 boss resists this much of a spell that has no hit rating behind it. */
 const SPELL_MISS_PERCENT = 17
@@ -652,9 +653,9 @@ export class Fight {
     if (!p.has('taste_for_blood')) this.gain(p, 'overpower_ready', DURATIONS.overpowerReady)
   }
 
-  private effectAuraId(itemId: number, name: string): string {
+  private effectAuraId(itemId: number, name: string, onUse?: unknown): string {
     if (itemId === 65072) return 'rageheart'
-    return name.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '')
+    return effectAuraKey(name, onUse)
   }
 
   private procItems(p: PlayerSim, crit: boolean): void {
@@ -1041,7 +1042,7 @@ export class Fight {
       this.drop(p, 'raw_fury')
       this.gain(p, 'forged_fury', 20000, { stats: { strength: 1926 } })
     } else {
-      this.gain(p, this.effectAuraId(t.itemId, t.effect.name), t.effect.durationMs ?? 20000, { stats: t.effect.stats })
+      this.gain(p, this.effectAuraId(t.itemId, t.effect.name, t.effect.onUse), t.effect.durationMs ?? 20000, { stats: t.effect.stats })
     }
   }
 

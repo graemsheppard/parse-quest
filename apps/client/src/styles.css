@@ -1093,3 +1093,14 @@ button.socket3:hover:not(:disabled) { transform: none; box-shadow: inset 0 0 6px
 .bossLoot .lootIcon { flex: none; display: inline-flex; }
 .bossLoot li { opacity: 0; transform: translateY(4px); transition: opacity .3s ease, transform .35s cubic-bezier(.22, 1, .36, 1); }
 .bossItem:hover .bossLoot li, .bossItem:focus-within .bossLoot li { opacity: 1; transform: none; transition-delay: calc(.12s + var(--n, 0) * 18ms); }
+
+/* Multiplayer in the desktop version: shown, but not usable yet */
+.panel.unavailable { opacity: .45; cursor: not-allowed; filter: grayscale(1); }
+.panel.unavailable * { cursor: not-allowed; }
+
+/* Settings: your data */
+.settingsHead { margin: 22px 0 4px; font-size: 1rem; }
+
+.settingsPath { margin: 0 0 10px; word-break: break-all; font-family: 'IBM Plex Mono', monospace; font-size: .74rem; }
+.settingsButtons { display: flex; flex-wrap: wrap; gap: 8px; }
+.settingsConfirm p { margin: 0 0 6px; font-size: .9rem; line-height: 1.45; }

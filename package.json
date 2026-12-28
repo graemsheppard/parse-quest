@@ -1,7 +1,7 @@
 {
   "name": "parse-quest",
   "private": true,
-  "version": "0.2.0",
+  "version": "0.3.0",
   "workspaces": [
     "apps/*",
     "packages/*"
@@ -9,7 +9,11 @@
   "scripts": {
     "dev": "concurrently \"yarn workspace @parse-quest/client dev\" \"yarn workspace @parse-quest/server dev\"",
     "build": "yarn workspace @parse-quest/shared build && yarn workspace @parse-quest/server build && yarn workspace @parse-quest/client build",
-    "type-check": "yarn workspace @parse-quest/shared type-check && yarn workspace @parse-quest/server type-check && yarn workspace @parse-quest/client type-check"
+    "type-check": "yarn workspace @parse-quest/shared type-check && yarn workspace @parse-quest/server type-check && yarn workspace @parse-quest/client type-check",
+    "desktop": "yarn workspace @parse-quest/client build && yarn workspace @parse-quest/desktop start",
+    "package": "yarn workspace @parse-quest/desktop package",
+    "package:dir": "yarn workspace @parse-quest/desktop package:dir",
+    "release:tag": "node scripts/releaseVersion.mjs tag"
   },
   "devDependencies": {
     "concurrently": "^8.2.2"

@@ -1,0 +1,51 @@
+# Builds the Windows installer when a version tag is pushed and attaches it to a GitHub Release.
+#   yarn release:tag   (tags HEAD as v<package.json version>)   then   git push origin v<version>
+# The tag has to match the package.json version, or the build stops before it starts.
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Tag matches the package.json version
+        run: node scripts/releaseVersion.mjs check "$GITHUB_REF_NAME"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Install
+        run: |
+          corepack enable
+          corepack prepare yarn@3.5.1 --activate
+          yarn install --immutable
+
+      - name: Type-check
+        run: yarn type-check
+
+      - name: Package
+        run: yarn package
+
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          INSTALLER="apps/desktop/release/Parse-Quest-Setup-${GITHUB_REF_NAME#v}.exe"
+          test -f "$INSTALLER"
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" "$INSTALLER" --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" "$INSTALLER" --title "Parse Quest ${GITHUB_REF_NAME#v}" --generate-notes
+          fi

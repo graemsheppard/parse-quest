@@ -88,6 +88,12 @@ export interface ItemEffectInfo {
   maxStacks?: number
 }
 
+/** The aura id a trinket effect shows as: its name, except Rotting Skull, whose use shares the name Titanic Strength with the Eye of Unmaking proc. */
+export function effectAuraKey(name: string, onUse?: unknown): string {
+  const key = name.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '')
+  return onUse && key === 'titanic_strength' ? 'rotting_skull' : key
+}
+
 /** A catalog item (stats at its base item level, before suffix/gems/enchant/reforge). */
 export interface GearItem {
   id: number

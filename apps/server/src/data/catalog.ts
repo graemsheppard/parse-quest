@@ -153,7 +153,8 @@ export const ITEMS: CatalogItem[] = (itemsJson as RawItem[]).map((raw) => ({
     durationMs: raw.effect?.durationMs ?? MISSING_EFFECTS[raw.id]?.durationMs,
     stats: raw.effect?.stats ?? MISSING_EFFECTS[raw.id]?.stats ?? {},
     proc: raw.effect?.proc,
-    onUse: raw.effect?.onUse ?? MISSING_EFFECTS[raw.id]?.onUse,
+    // an on-use trinket the data gives no cooldown for (Aella's Bottle) is a 2 minute one, like every other
+    onUse: (raw.effect?.onUse ?? MISSING_EFFECTS[raw.id]?.onUse) && { cooldownMs: raw.effect?.onUse?.cooldownMs || MISSING_EFFECTS[raw.id]?.onUse?.cooldownMs || 120000 },
     description: DARKMOON_TEXT[raw.id],
     // a trinket's Use effect has no trigger: only the Equip proc does
     ...(raw.effect?.proc || !raw.effect ? EFFECT_META[raw.id] : { maxStacks: undefined }),

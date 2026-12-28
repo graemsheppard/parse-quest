@@ -16,6 +16,7 @@ import { RaidSelect } from './raidSelect'
 import { raidById } from './raids'
 import { MultiplayerPanel } from './multiplayerPanel'
 import { MultiplayerScreen } from './multiplayerScreen'
+import { STANDALONE } from './standalone'
 import { SingleplayerPanel } from './singleplayerPanel'
 import { StashPanel } from './stashPanel'
 import { StashScreen } from './stashScreen'
@@ -52,9 +53,9 @@ function parseHash(): View {
   if (name === 'create') return { name: 'create' }
   if (name === 'layout') return { name: 'layout' }
   if (name === 'stash') return { name: 'stash' }
-  if (name === 'multiplayer') return { name: 'multiplayer' }
+  if (name === 'multiplayer' && !STANDALONE) return { name: 'multiplayer' }
   if (name === 'bars' && id) return { name: 'bars', id }
-  if (name === 'fight' && id) return { name: 'fight', id, boss: tab === '_' ? '' : tab || 'ragnaros', room: extra || undefined }
+  if (name === 'fight' && id) return { name: 'fight', id, boss: tab === '_' ? '' : tab || 'ragnaros', room: STANDALONE ? undefined : extra || undefined }
   if (name === 'edit' && id) return { name: 'edit', id, tab: TABS.some((t) => t.id === tab) ? (tab as EditTab) : 'gear' }
   return { name: 'list' }
 }
@@ -229,7 +230,7 @@ function App() {
           <button className={`railItem ${view.name === 'prepare' || view.name === 'fights' || view.name === 'edit' ? 'active' : ''}`} onClick={() => openMode('singleplayer')}>
             Singleplayer
           </button>
-          <button className={`railItem ${view.name === 'multiplayer' ? 'active' : ''}`} onClick={() => openMode('multiplayer')}>
+          <button className={`railItem ${view.name === 'multiplayer' ? 'active' : ''}`} onClick={() => openMode('multiplayer')} disabled={STANDALONE} title={STANDALONE ? 'Multiplayer is not available in the desktop version yet' : undefined}>
             Multiplayer
           </button>
           <button className={`railItem ${view.name === 'stash' ? 'active' : ''}`} onClick={() => setView({ name: 'stash' })}>

@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { specIcon } from './format'
-import { bossName as bossNameOf, damageSchool, difficultyAt, raidOfBoss, type AbilityId, type AbilityInfo, type CharacterDto, type CombatEvent, type FightResult, type LootDto, type RoomDto, type FightSnapshot, type ServerMessage, type SpellInfo } from '@parse-quest/shared'
+import { bossName as bossNameOf, effectAuraKey, damageSchool, difficultyAt, raidOfBoss, type AbilityId, type AbilityInfo, type CharacterDto, type CombatEvent, type FightResult, type LootDto, type RoomDto, type FightSnapshot, type ServerMessage, type SpellInfo } from '@parse-quest/shared'
 import { bossImage, bossMeta } from './bossInfo'
 import { AbilityTooltip, iconUrl } from './abilityUi'
 import { AURA_INFO } from './auraInfo'
@@ -86,7 +86,7 @@ export function FightScreen({ character, bossId: initialBossId, roomCode, onLeav
   const [floaters, setFloaters] = useState<Floater[]>([])
   const [warning, setWarning] = useState<{ id: number; text: string } | null>(null)
   const [meterRows, setMeterRows] = useState<MeterRow[]>([])
-  const [tip, setTip] = useState<(({ kind: 'aura'; name: string; text: string; debuff?: boolean } | { kind: 'ability'; ability: AbilityInfo; keybind: string }) & { x: number; y: number }) | null>(null)
+  const [tip, setTip] = useState<(({ kind: 'aura'; name: string; text: string; debuff?: boolean; auraId?: string } | { kind: 'ability'; ability: AbilityInfo; keybind: string }) & { x: number; y: number }) | null>(null)
   const [lootHover, setLootHover] = useState<{ loot: LootDto; x: number; y: number } | null>(null)
   const meterSecond = useRef(-1)
   const [meterMode, setMeterModeState] = useState<MeterMode>(() => (localStorage.getItem('parseQuest.meterMode') === 'damage' ? 'damage' : 'dps'))
@@ -383,23 +383,29 @@ export function FightScreen({ character, bossId: initialBossId, roomCode, onLeav
     const icons = new Map<string, string>()
     for (const slot of ['trinket1', 'trinket2', 'mainHand'] as const) {
       const item = character.gear[slot]?.item
-      if (item?.effect && item.icon) icons.set(item.effect.name.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, ''), item.icon)
+      if (item?.effect && item.icon) icons.set(effectAuraKey(item.effect.name, item.effect.onUse), item.icon)
     }
     return icons
   }, [character.gear])
   // a trinket's proc says what it gives
   const trinketAuraTips = useMemo(() => {
-    const tips = new Map<string, { name: string; text: string }>()
+    const tips = new Map<string, { name: string; text: (stacks: number) => string }>()
     for (const slot of ['trinket1', 'trinket2', 'mainHand'] as const) {
       const effect = character.gear[slot]?.item.effect
       if (!effect) continue
       const secs = effect.durationMs ? ` for ${Math.round(effect.durationMs / 1000)} sec` : ''
-      tips.set(effect.name.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, ''), { name: effect.name, text: `${statText(effect.stats)}${secs}.` })
+      const max = effect.maxStacks ?? 1
+      tips.set(effectAuraKey(effect.name, effect.onUse), {
+        name: effect.name,
+        // a stacking proc says what each stack gives and what all of them give together
+        text: (stacks) => (max > 1 ? `${statText(effect.stats)} per stack${secs}, refreshed by every stack. Stacks up to ${max} times.${stacks > 1 ? ` Now ${stacks} stacks: ${statText(Object.fromEntries(Object.entries(effect.stats).map(([k, v]) => [k, (v as number) * stacks])))}.` : ''}` : `${statText(effect.stats)}${secs}.`),
+      })
     }
     return tips
   }, [character.gear])
-  const auraTip = (id: string) => {
-    const info = AURA_INFO[id] ?? trinketAuraTips.get(id)
+  const auraTip = (id: string, stacks = 1) => {
+    const trinketTip = trinketAuraTips.get(id)
+    const info = AURA_INFO[id] ?? (trinketTip && { name: trinketTip.name, text: trinketTip.text(stacks) })
     if (info) return info
     const ability = abilities.get(id as AbilityId)
     return { name: ability?.name ?? id.replace(/_/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase()), text: ability?.description ?? '' }
@@ -407,7 +413,7 @@ export function FightScreen({ character, bossId: initialBossId, roomCode, onLeav
   const hoverAura = (aura: Aura | null, el: HTMLElement) => {
     if (!aura?.tip) return setTip(null)
     const r = el.getBoundingClientRect()
-    setTip({ kind: 'aura', ...aura.tip, debuff: aura.debuff, x: r.left, y: r.bottom + 8 })
+    setTip({ kind: 'aura', ...aura.tip, auraId: aura.id, debuff: aura.debuff, x: r.left, y: r.bottom + 8 })
   }
   const auraIcon = (id: string) => AURA_ICONS[id] ?? spells.get(id)?.icon ?? trinketAuraIcons.get(id) ?? 'inv_misc_questionmark'
   const auraText = (ms: number) => {
@@ -417,9 +423,9 @@ export function FightScreen({ character, bossId: initialBossId, roomCode, onLeav
   }
   const playerAuras: Aura[] = (me?.buffs ?? [])
     .filter((b) => !TARGET_DEBUFFS.has(b.id))
-    .map((b) => ({ id: b.id, icon: auraIcon(b.id), stacks: b.stacks, text: auraText(b.remainingMs), tip: auraTip(b.id) }))
+    .map((b) => ({ id: b.id, icon: auraIcon(b.id), stacks: b.stacks, text: auraText(b.remainingMs), tip: auraTip(b.id, b.stacks) }))
   const targetAuras: Aura[] = [
-    ...(me?.buffs ?? []).filter((b) => TARGET_DEBUFFS.has(b.id)).map((b) => ({ id: b.id, icon: auraIcon(b.id), stacks: b.stacks, text: auraText(b.remainingMs), debuff: true, tip: auraTip(b.id) })),
+    ...(me?.buffs ?? []).filter((b) => TARGET_DEBUFFS.has(b.id)).map((b) => ({ id: b.id, icon: auraIcon(b.id), stacks: b.stacks, text: auraText(b.remainingMs), debuff: true, tip: auraTip(b.id, b.stacks) })),
     ...(me && me.rendRemainingMs > 0 ? [{ id: 'rend', icon: auraIcon('rend'), text: auraText(me.rendRemainingMs), debuff: true, tip: auraTip('rend') }] : []),
     ...(me && me.deepWoundsRemainingMs > 0 ? [{ id: 'deep_wounds', icon: auraIcon('deep_wounds'), text: auraText(me.deepWoundsRemainingMs), debuff: true, tip: auraTip('deep_wounds') }] : []),
   ]
@@ -664,15 +670,19 @@ export function FightScreen({ character, bossId: initialBossId, roomCode, onLeav
         })()}
 
         {tip?.kind === 'ability' && <AbilityTooltip ability={tip.ability} keybind={tip.keybind} x={tip.x} y={tip.y} />}
-        {tip?.kind === 'aura' && (
+        {tip?.kind === 'aura' && (() => {
+          // the text follows the stacks while the tooltip is open
+          const live = tip.auraId ? auraTip(tip.auraId, me?.buffs.find((b) => b.id === tip.auraId)?.stacks ?? 1) : tip
+          return (
           <div className="tooltip abilityTooltip" style={{ left: Math.min(tip.x, window.innerWidth - 330), top: Math.max(8, Math.min(tip.y, window.innerHeight - 160)) }}>
             <div className="ttHead">
-              <span className="ttName">{tip.name}</span>
+              <span className="ttName">{live.name}</span>
             </div>
             {tip.debuff && <div className="ttLine"><span>Debuff on the target</span><span /></div>}
-            {tip.text && <p>{tip.text}</p>}
+            {live.text && <p>{live.text}</p>}
           </div>
-        )}
+          )
+        })()}
 
         {lootHover &&
           (lootHover.loot.item ? (

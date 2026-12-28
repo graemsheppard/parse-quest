@@ -1,0 +1,71 @@
+{
+  "name": "@parse-quest/desktop",
+  "version": "0.3.0",
+  "private": true,
+  "description": "Parse Quest as a desktop game",
+  "author": "Parse Quest",
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "main": "src/main.cjs",
+  "scripts": {
+    "bundle": "node scripts/bundleServer.mjs",
+    "start": "yarn bundle && electron .",
+    "package": "yarn bundle && node scripts/package.mjs",
+    "package:dir": "yarn bundle && node scripts/package.mjs --dir"
+  },
+  "devDependencies": {
+    "electron": "33.4.11",
+    "electron-builder": "^25.1.8",
+    "esbuild": "^0.24.0"
+  },
+  "build": {
+    "appId": "com.parsequest.game",
+    "productName": "Parse Quest",
+    "directories": {
+      "output": "release",
+      "buildResources": "assets"
+    },
+    "files": [
+      "src/**/*",
+      "build/server.cjs",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "../client/dist",
+        "to": "client"
+      }
+    ],
+    "asar": true,
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "assets/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "artifactName": "Parse-Quest-Setup-${version}.${ext}"
+    },
+    "mac": {
+      "target": [
+        "dmg"
+      ],
+      "category": "public.app-category.games",
+      "icon": "assets/icon.png"
+    },
+    "linux": {
+      "target": [
+        "AppImage"
+      ],
+      "category": "Game",
+      "icon": "assets/icon.png"
+    },
+    "beforeBuild": "scripts/skipInstall.cjs"
+  }
+}

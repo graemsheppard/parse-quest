@@ -7,6 +7,7 @@ COPY package.json yarn.lock .yarnrc.yml tsconfig.base.json ./
 COPY packages/shared packages/shared
 COPY apps/client apps/client
 COPY apps/server/package.json apps/server/package.json
+COPY apps/desktop/package.json apps/desktop/package.json
 RUN yarn plugin import workspace-tools && yarn workspaces focus @parse-quest/client @parse-quest/server
 RUN yarn workspace @parse-quest/client build
 
@@ -17,6 +18,7 @@ COPY package.json yarn.lock .yarnrc.yml tsconfig.base.json ./
 COPY packages/shared packages/shared
 COPY apps/server apps/server
 COPY apps/client/package.json apps/client/package.json
+COPY apps/desktop/package.json apps/desktop/package.json
 RUN yarn plugin import workspace-tools && yarn workspaces focus @parse-quest/server
 COPY --from=build /app/apps/client/dist /app/client-dist
 
